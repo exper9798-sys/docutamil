@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://exper9798-sys.github.io/docutamil/sitemap.xml
