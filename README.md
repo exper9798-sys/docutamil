@@ -1,8 +1,10 @@
-# DocuTamil — GitHub Pages
+# DocuTamil Studio v2 — GitHub Pages Package
 
-Configured with the supplied UPI ID and WhatsApp contact.
+## Update Before Uploading
+Open `index.html` and edit `APP_CONFIG`:
+- `upiId`: Your real UPI ID
+- `whatsappNumber`: Your 12-digit WhatsApp number (`91...`)
+- `unlockKeys`: Secret keys you send to paid users on WhatsApp
 
-## Publish
-Open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
-
-Live URL: https://exper9798-sys.github.io/docutamil/
+## Deploy
+Upload all 5 files (`index.html`, `manifest.json`, `robots.txt`, `sitemap.xml`, `README.md`) to the root of your `exper9798-sys/docutamil` repository to overwrite the old files.
