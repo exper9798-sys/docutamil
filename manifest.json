@@ -1,9 +1,9 @@
 {
-  "name": "DocuTamil Studio — Tamil & English PDF Maker",
+  "name": "DocuTamil — Tamil & English PDF Studio",
   "short_name": "DocuTamil",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f3f4f6",
-  "theme_color": "#0f172a",
-  "description": "Create Tamil & English Leave Letters, Marriage Bio-Data, HRA Rent Receipts, Resumes, and Invoices instantly."
+  "background_color": "#eef2f6",
+  "theme_color": "#0f766e",
+  "description": "Create realistic Tamil or English Leave Letters, Marriage Bio-Data, HRA Rent Receipts, Resumes, Invoices, and Self-Declarations with Voice Typing & Digital Signature."
 }
