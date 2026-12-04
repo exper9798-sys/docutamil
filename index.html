@@ -3,362 +3,437 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Free Bilingual Tamil and English Instant PDF Maker for Marriage Bio-Data, HRA Rent Receipts, and Quick Resumes. Works on mobile with instant A4 PDF download." />
-  <meta name="theme-color" content="#0d9488" />
+  <meta name="description" content="DocuTamil — Bilingual Tamil & English Document Studio for Marriage Bio-Data, Leave & Official Letters, HRA Rent Receipts, Resumes, and Invoices." />
+  <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="manifest.json" />
-  <title>DocuTamil — Bilingual Tamil &amp; English Instant PDF Maker</title>
+  <title>DocuTamil Studio — Tamil &amp; English Instant PDF Maker</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --font-sans: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', 'Noto Sans Tamil', Georgia, serif;
+      --accent: #0f766e;
     }
+    * { box-sizing: border-box; }
     body {
       font-family: var(--font-sans);
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #f3f4f6;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+    .studio-canvas-bg {
+      background-color: #e5e7eb;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 18px 18px;
     }
     .a4-sheet {
       width: 100%;
       max-width: 794px;
-      min-height: 980px;
+      min-height: 1040px;
       background: #ffffff;
-      box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 18px 45px -15px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.06);
       position: relative;
       overflow: hidden;
+      transform-origin: top center;
+      transition: transform 0.18s ease;
     }
-    .theme-royal {
-      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
-      border: 8px double #991b1b;
+    .font-size-compact { font-size: 13px; }
+    .font-size-standard { font-size: 14px; }
+    .font-size-comfortable { font-size: 15.5px; }
+
+    /* 6 Distinct Studio Templates */
+    .tpl-classic {
+      border: 1px solid #d1d5db;
     }
-    .theme-modern {
-      border-top: 10px solid #0f766e;
+    .tpl-minimal {
+      border-left: 8px solid var(--accent);
     }
-    .theme-classic {
-      border: 1px solid #cbd5e1;
+    .tpl-royal {
+      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+      border: 9px double #7f1d1d;
     }
-    .watermark-banner {
+    .tpl-royal h2, .tpl-royal .doc-serif {
+      font-family: var(--font-serif);
+    }
+    .tpl-executive {
+      border-top: 12px solid #0f172a;
+    }
+    .tpl-heritage {
+      background: #fffcf5;
+      border: 2px solid #b45309;
+      box-shadow: inset 0 0 0 6px #fffcf5, inset 0 0 0 8px #d97706, 0 18px 45px -15px rgba(15, 23, 42, 0.22);
+    }
+    .tpl-heritage h2, .tpl-heritage .doc-serif {
+      font-family: var(--font-serif);
+    }
+    .tpl-emerald {
+      border-top: 10px solid #065f46;
+      border-bottom: 6px solid #065f46;
+    }
+
+    .watermark-footer {
       position: absolute;
       bottom: 14px;
       left: 0;
       right: 0;
       text-align: center;
-      font-size: 11px;
-      color: #94a3b8;
-      letter-spacing: 0.04em;
+      font-size: 10.5px;
+      color: #9ca3af;
+      letter-spacing: 0.03em;
       pointer-events: none;
     }
-    .premium-overlay-badge {
+    .pro-lock-watermark {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(-24deg);
-      font-size: 34px;
-      font-weight: 800;
-      color: rgba(180, 83, 9, 0.11);
-      letter-spacing: 0.12em;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       pointer-events: none;
-      white-space: nowrap;
+      z-index: 20;
+    }
+    .pro-lock-watermark span {
+      transform: rotate(-28deg);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: rgba(15, 23, 42, 0.08);
+      border: 3px solid rgba(15, 23, 42, 0.08);
+      padding: 10px 24px;
+      border-radius: 12px;
       user-select: none;
-      z-index: 5;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+      white-space: nowrap;
     }
 
-    /* Clean A4 Print-to-PDF Output (Preserves Tamil Unicode perfectly) */
+    .field-input {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13.5px;
+      color: #111827;
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 4px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     @media print {
-      @page {
-        size: A4;
-        margin: 10mm;
-      }
-      body {
-        background: #ffffff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      #previewWrapper {
+      @page { size: A4; margin: 9mm; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #previewPane {
         display: block !important;
-        width: 100% !important;
+        background: #ffffff !important;
         padding: 0 !important;
         margin: 0 !important;
+        width: 100% !important;
+        overflow: visible !important;
       }
       .a4-sheet {
         max-width: 100% !important;
-        min-height: 277mm !important;
+        min-height: 278mm !important;
         box-shadow: none !important;
+        transform: none !important;
         margin: 0 !important;
-        page-break-inside: avoid;
+        border-radius: 0 !important;
       }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation -->
-  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <!-- Top Application Header -->
+  <header class="no-print sticky top-0 z-30 bg-white border-b border-gray-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex items-center justify-center shadow-sm shrink-0">
-          <i data-lucide="file-text" class="w-5 h-5"></i>
+        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="layers" class="w-4 h-4"></i>
         </div>
-        <div class="min-w-0">
-          <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 truncate">DocuTamil</h1>
-          <p id="headerSubtitle" class="text-[11px] text-slate-500 truncate">Instant Tamil &amp; English PDF Maker</p>
+        <div class="flex items-baseline gap-2 min-w-0">
+          <span class="font-extrabold text-[15px] tracking-tight text-slate-900">DocuTamil</span>
+          <span id="headerTagline" class="hidden sm:inline text-xs text-slate-500 font-medium truncate">Tamil &amp; English Document Studio</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- UI Language Toggle -->
-        <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Language">
-          <button id="langBtnEn" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md transition bg-white text-teal-700 shadow-sm">EN</button>
-          <button id="langBtnTa" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900">தமிழ்</button>
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Saved Drafts Drawer Trigger -->
+        <button id="openDraftsBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline" data-i18n="draftsBtn">Saved Drafts</span>
+          <span id="draftsCountBadge" class="px-1.5 py-0.5 rounded bg-white text-[10px] font-bold text-slate-700">0</span>
+        </button>
+
+        <!-- UI Language Switcher -->
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+          <button id="uiLangEn" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md transition bg-white text-slate-900 shadow-sm">EN</button>
+          <button id="uiLangTa" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900">தமிழ்</button>
         </div>
 
-        <!-- Pro Status / Unlock Button -->
-        <button id="headerProBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
-          <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-600"></i>
-          <span id="headerProLabel">Unlock Pro ₹29</span>
+        <!-- Pro Upgrade Trigger -->
+        <button id="headerProBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition">
+          <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span id="headerProText">Pro ₹29</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Document Type Selector Bar -->
-  <div class="no-print bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full sm:w-auto">
-        <button id="tabBiodata" type="button" data-doc="biodata" class="doc-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-teal-600 text-white shadow-sm">
-          <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+  <!-- Document Type Bar -->
+  <nav class="no-print bg-white border-b border-gray-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full lg:w-auto">
+        <button type="button" data-doc="leave" class="doc-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-white">
+          <i data-lucide="mail-open" class="w-3.5 h-3.5"></i>
+          <span data-i18n="tabLeave">Leave &amp; Letters</span>
+        </button>
+        <button type="button" data-doc="biodata" class="doc-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">
+          <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
           <span data-i18n="tabBiodata">Marriage Bio-Data</span>
         </button>
-        <button id="tabRent" type="button" data-doc="rent" class="doc-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">
-          <i data-lucide="receipt" class="w-4 h-4"></i>
+        <button type="button" data-doc="rent" class="doc-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">
+          <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
           <span data-i18n="tabRent">HRA Rent Receipt</span>
         </button>
-        <button id="tabResume" type="button" data-doc="resume" class="doc-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">
-          <i data-lucide="briefcase" class="w-4 h-4"></i>
-          <span data-i18n="tabResume">Quick Resume</span>
+        <button type="button" data-doc="resume" class="doc-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+          <span data-i18n="tabResume">Resume / CV</span>
+        </button>
+        <button type="button" data-doc="invoice" class="doc-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">
+          <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+          <span data-i18n="tabInvoice">Invoice / Bill</span>
         </button>
       </div>
 
-      <!-- Mobile View Switcher -->
-      <div class="flex lg:hidden items-center gap-1.5 bg-slate-100 p-1 rounded-lg w-full sm:w-auto">
-        <button id="mobileEditBtn" type="button" class="flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm" data-i18n="mobileEdit">Edit Details</button>
-        <button id="mobilePreviewBtn" type="button" class="flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600" data-i18n="mobilePreview">Live PDF Preview</button>
+      <!-- Mobile Edit / Preview Toggle -->
+      <div class="flex lg:hidden w-full bg-slate-100 p-1 rounded-lg">
+        <button id="mobEditBtn" type="button" class="flex-1 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm" data-i18n="mobEdit">Editor</button>
+        <button id="mobPreviewBtn" type="button" class="flex-1 py-1.5 text-xs font-semibold rounded-md text-slate-600" data-i18n="mobPreview">A4 Preview</button>
       </div>
     </div>
-  </div>
+  </nav>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- Main Studio Split Layout -->
+  <div class="flex-1 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12">
 
-    <!-- Left Column: Form & Controls -->
-    <section id="editorPanel" class="no-print lg:col-span-5 space-y-4">
+    <!-- Left Inspector Panel -->
+    <aside id="editorPane" class="no-print lg:col-span-5 xl:col-span-4 bg-white border-r border-gray-200 flex flex-col">
+      <div class="p-4 sm:p-5 space-y-5 flex-1">
 
-      <!-- Document Language & Template Card -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <i data-lucide="palette" class="w-4 h-4 text-teal-600"></i>
-            <span data-i18n="styleHeading">Template &amp; Output Language</span>
-          </h2>
-          <button id="resetSampleBtn" type="button" class="text-xs font-semibold text-teal-700 hover:text-teal-900 underline underline-offset-2" data-i18n="resetSample">Reset Sample</button>
-        </div>
-
-        <!-- Output PDF Language -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="docLangLabel">PDF Document Language</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-doclang="en" class="doclang-btn py-2 px-2 rounded-xl text-xs font-semibold border transition border-teal-600 bg-teal-50 text-teal-800">English</button>
-            <button type="button" data-doclang="ta" class="doclang-btn py-2 px-2 rounded-xl text-xs font-semibold border transition border-slate-200 bg-white text-slate-700 hover:bg-slate-50">தமிழ்</button>
-            <button type="button" data-doclang="bi" class="doclang-btn py-2 px-2 rounded-xl text-xs font-semibold border transition border-slate-200 bg-white text-slate-700 hover:bg-slate-50">EN + தமிழ்</button>
-          </div>
-        </div>
-
-        <!-- Template Picker -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="templateLabel">Choose Template</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-theme="classic" class="theme-btn flex flex-col items-center p-2.5 rounded-xl border-2 transition border-teal-600 bg-teal-50/60">
-              <span class="w-full h-2.5 rounded bg-slate-300 mb-1.5"></span>
-              <span class="text-xs font-bold text-slate-800" data-i18n="themeClassic">Classic</span>
-              <span class="text-[10px] font-semibold text-emerald-700 mt-0.5" data-i18n="tagFree">FREE</span>
-            </button>
-            <button type="button" data-theme="royal" class="theme-btn flex flex-col items-center p-2.5 rounded-xl border-2 transition border-slate-200 bg-white hover:border-amber-300">
-              <span class="w-full h-2.5 rounded bg-red-800 mb-1.5"></span>
-              <span class="text-xs font-bold text-slate-800" data-i18n="themeRoyal">Royal Gold</span>
-              <span class="text-[10px] font-semibold text-amber-700 mt-0.5 pro-tag">PRO ₹29</span>
-            </button>
-            <button type="button" data-theme="modern" class="theme-btn flex flex-col items-center p-2.5 rounded-xl border-2 transition border-slate-200 bg-white hover:border-teal-300">
-              <span class="w-full h-2.5 rounded bg-teal-700 mb-1.5"></span>
-              <span class="text-xs font-bold text-slate-800" data-i18n="themeModern">Modern</span>
-              <span class="text-[10px] font-semibold text-amber-700 mt-0.5 pro-tag">PRO ₹29</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dynamic Form Card -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-          <h2 id="formCardTitle" class="text-sm font-bold text-slate-900">Enter Details</h2>
-          <span id="savedIndicator" class="text-[11px] font-medium text-emerald-600 inline-flex items-center gap-1">
-            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-            <span data-i18n="autoSaved">Auto-saved</span>
-          </span>
-        </div>
-
-        <!-- Bio-Data Form -->
-        <form id="formBiodata" class="doc-form space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdName">Full Name</label>
-              <input data-field="biodata.name" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdDob">Date of Birth &amp; Age</label>
-              <input data-field="biodata.dob" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdHeight">Height</label>
-              <input data-field="biodata.height" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdRasi">Rasi &amp; Star (Nakshatram)</label>
-              <input data-field="biodata.rasi" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdEducation">Education</label>
-              <input data-field="biodata.education" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdJob">Occupation &amp; Company</label>
-              <input data-field="biodata.job" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdIncome">Monthly / Annual Income</label>
-              <input data-field="biodata.income" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdNative">Native Place</label>
-              <input data-field="biodata.nativePlace" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-          </div>
-
-          <div class="pt-2 border-t border-slate-100">
-            <p class="text-xs font-bold text-teal-800 uppercase tracking-wider mb-2.5" data-i18n="bdFamilyHeading">Family &amp; Contact</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdFather">Father's Name &amp; Occupation</label>
-                <input data-field="biodata.father" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdMother">Mother's Name &amp; Occupation</label>
-                <input data-field="biodata.mother" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdSiblings">Siblings</label>
-                <input data-field="biodata.siblings" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdPhone">Contact Phone / WhatsApp</label>
-                <input data-field="biodata.phone" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-              </div>
-            </div>
-            <div class="mt-3">
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="bdAddress">Address</label>
-              <textarea data-field="biodata.address" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
-            </div>
-          </div>
-
-          <!-- Optional Photo Upload -->
-          <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700" data-i18n="photoLabel">Profile Photo (Optional)</label>
-              <p class="text-[11px] text-slate-500" data-i18n="photoHint">Stays private in your browser</p>
-            </div>
+        <!-- Style & Template Strip -->
+        <div class="space-y-3.5 pb-4 border-b border-gray-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="designTitle">Design &amp; Language</span>
             <div class="flex items-center gap-2">
-              <label for="biodataPhotoInput" class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition" data-i18n="uploadPhoto">Upload</label>
+              <button id="saveDraftBtn" type="button" class="text-xs font-semibold text-teal-700 hover:text-teal-900 inline-flex items-center gap-1">
+                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                <span data-i18n="saveDraft">Save Draft</span>
+              </button>
+              <span class="text-slate-300">|</span>
+              <button id="resetDocBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800" data-i18n="resetBtn">Reset</button>
+            </div>
+          </div>
+
+          <!-- Output Language -->
+          <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button type="button" data-doclang="en" class="doclang-btn py-1.5 rounded-lg text-xs font-semibold transition">English</button>
+            <button type="button" data-doclang="ta" class="doclang-btn py-1.5 rounded-lg text-xs font-semibold transition">தமிழ்</button>
+            <button type="button" data-doclang="bi" class="doclang-btn py-1.5 rounded-lg text-xs font-semibold transition">EN + தமிழ்</button>
+          </div>
+
+          <!-- 6 Templates Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11.5px] font-semibold text-slate-600" data-i18n="templatesLabel">Templates (6 Styles)</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-tpl="classic" class="tpl-btn p-2 rounded-xl border text-left transition">
+                <div class="h-2 w-full rounded bg-slate-400 mb-1.5"></div>
+                <div class="text-[11px] font-bold text-slate-800 truncate">Classic</div>
+                <div class="text-[9.5px] font-semibold text-emerald-700">FREE</div>
+              </button>
+              <button type="button" data-tpl="minimal" class="tpl-btn p-2 rounded-xl border text-left transition">
+                <div class="h-2 w-full rounded bg-teal-600 mb-1.5"></div>
+                <div class="text-[11px] font-bold text-slate-800 truncate">Minimal</div>
+                <div class="text-[9.5px] font-semibold text-emerald-700">FREE</div>
+              </button>
+              <button type="button" data-tpl="royal" class="tpl-btn p-2 rounded-xl border text-left transition">
+                <div class="h-2 w-full rounded bg-red-900 mb-1.5"></div>
+                <div class="text-[11px] font-bold text-slate-800 truncate">Royal Gold</div>
+                <div class="text-[9.5px] font-semibold text-amber-700 pro-badge-text">PRO ₹29</div>
+              </button>
+              <button type="button" data-tpl="executive" class="tpl-btn p-2 rounded-xl border text-left transition">
+                <div class="h-2 w-full rounded bg-slate-900 mb-1.5"></div>
+                <div class="text-[11px] font-bold text-slate-800 truncate">Executive</div>
+                <div class="text-[9.5px] font-semibold text-amber-700 pro-badge-text">PRO ₹29</div>
+              </button>
+              <button type="button" data-tpl="heritage" class="tpl-btn p-2 rounded-xl border text-left transition">
+                <div class="h-2 w-full rounded bg-amber-600 mb-1.5"></div>
+                <div class="text-[11px] font-bold text-slate-800 truncate">Heritage</div>
+                <div class="text-[9.5px] font-semibold text-amber-700 pro-badge-text">PRO ₹29</div>
+              </button>
+              <button type="button" data-tpl="emerald" class="tpl-btn p-2 rounded-xl border text-left transition">
+                <div class="h-2 w-full rounded bg-emerald-800 mb-1.5"></div>
+                <div class="text-[11px] font-bold text-slate-800 truncate">Emerald</div>
+                <div class="text-[9.5px] font-semibold text-amber-700 pro-badge-text">PRO ₹29</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Accent Color + Font Size Row -->
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-slate-500 mr-1" data-i18n="accentLabel">Color</span>
+              <button type="button" data-color="#0f766e" class="color-dot w-5 h-5 rounded-full bg-teal-700 ring-2 ring-offset-1 ring-slate-900" aria-label="Teal"></button>
+              <button type="button" data-color="#0f172a" class="color-dot w-5 h-5 rounded-full bg-slate-900" aria-label="Slate"></button>
+              <button type="button" data-color="#7f1d1d" class="color-dot w-5 h-5 rounded-full bg-red-900" aria-label="Maroon"></button>
+              <button type="button" data-color="#1d4ed8" class="color-dot w-5 h-5 rounded-full bg-blue-700" aria-label="Blue"></button>
+              <button type="button" data-color="#b45309" class="color-dot w-5 h-5 rounded-full bg-amber-700" aria-label="Amber"></button>
+            </div>
+
+            <div class="inline-flex items-center rounded-lg border border-gray-200 bg-slate-50 p-0.5 text-[11px] font-semibold">
+              <button type="button" data-fsize="compact" class="fsize-btn px-2 py-0.5 rounded-md text-slate-600">S</button>
+              <button type="button" data-fsize="standard" class="fsize-btn px-2 py-0.5 rounded-md bg-white text-slate-900 shadow-sm">M</button>
+              <button type="button" data-fsize="comfortable" class="fsize-btn px-2 py-0.5 rounded-md text-slate-600">L</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== FORM 1: LEAVE & OFFICIAL LETTERS ==================== -->
+        <form id="form-leave" class="doc-form space-y-3.5">
+          <div>
+            <label class="field-label" data-i18n="lvPresetLabel">Letter Type (1-Click Ready Format)</label>
+            <select id="leavePresetSelect" class="field-input font-semibold bg-slate-50">
+              <option value="fever">Fever / Medical Leave — காய்ச்சல் / மருத்துவ விடுப்பு</option>
+              <option value="bank_work">Bank Work Leave — வங்கி வேலை விடுப்பு</option>
+              <option value="family_function">Family Function / Wedding — குடும்ப விழா / திருமணம்</option>
+              <option value="personal_urgent">Personal / Urgent Work — தனிப்பட்ட அவசர வேலை</option>
+              <option value="half_day">Half-Day Permission — அரை நாள் அனுமதி</option>
+              <option value="bonafide">Bonafide Certificate Request — போனஃபைட் சான்றிதழ்</option>
+              <option value="tc_request">Transfer Certificate (TC) — மாற்றுச் சான்றிதழ் கோரிக்கை</option>
+              <option value="bank_kyc">Bank KYC / Address / ATM Letter — வங்கி விண்ணப்பம்</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="field-label" data-i18n="lvContext">For Whom</label>
+              <select id="leaveContextSelect" class="field-input">
+                <option value="office">Office / HR Manager</option>
+                <option value="college">College / HOD / Principal</option>
+                <option value="school">School / Class Teacher</option>
+                <option value="bank">Bank Branch Manager</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lvDate">Letter Date</label>
+              <input data-field="leave.date" type="date" class="field-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="field-label" data-i18n="lvFromName">Your Name (From)</label>
+              <input data-field="leave.fromName" type="text" class="field-input" />
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lvFromDetails">Role / Class / Roll or Emp ID</label>
+              <input data-field="leave.fromRole" type="text" class="field-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="field-label" data-i18n="lvOrg">Company / College / Bank Name</label>
+              <input data-field="leave.orgName" type="text" class="field-input" />
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lvCity">City / Branch</label>
+              <input data-field="leave.city" type="text" class="field-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="field-label" data-i18n="lvDays">Leave / Request Dates</label>
+              <input data-field="leave.leaveDates" type="text" class="field-input" />
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lvPhone">Phone Number</label>
+              <input data-field="leave.phone" type="text" class="field-input" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" data-i18n="lvSubject">Subject (Editable)</label>
+            <input data-field="leave.subject" type="text" class="field-input" />
+          </div>
+
+          <div>
+            <label class="field-label" data-i18n="lvBody">Letter Body (Editable)</label>
+            <textarea data-field="leave.body" rows="5" class="field-input leading-relaxed"></textarea>
+          </div>
+        </form>
+
+        <!-- ==================== FORM 2: MARRIAGE BIO-DATA ==================== -->
+        <form id="form-biodata" class="doc-form hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="field-label">Full Name</label><input data-field="biodata.name" type="text" class="field-input" /></div>
+            <div><label class="field-label">Date of Birth &amp; Age</label><input data-field="biodata.dob" type="text" class="field-input" /></div>
+            <div><label class="field-label">Height</label><input data-field="biodata.height" type="text" class="field-input" /></div>
+            <div><label class="field-label">Rasi &amp; Star (Nakshatram)</label><input data-field="biodata.rasi" type="text" class="field-input" /></div>
+            <div><label class="field-label">Education</label><input data-field="biodata.education" type="text" class="field-input" /></div>
+            <div><label class="field-label">Occupation &amp; Company</label><input data-field="biodata.job" type="text" class="field-input" /></div>
+            <div><label class="field-label">Income</label><input data-field="biodata.income" type="text" class="field-input" /></div>
+            <div><label class="field-label">Native Place</label><input data-field="biodata.nativePlace" type="text" class="field-input" /></div>
+            <div><label class="field-label">Father's Name &amp; Occupation</label><input data-field="biodata.father" type="text" class="field-input" /></div>
+            <div><label class="field-label">Mother's Name &amp; Occupation</label><input data-field="biodata.mother" type="text" class="field-input" /></div>
+            <div><label class="field-label">Siblings</label><input data-field="biodata.siblings" type="text" class="field-input" /></div>
+            <div><label class="field-label">Contact Phone</label><input data-field="biodata.phone" type="text" class="field-input" /></div>
+          </div>
+          <div><label class="field-label">Address</label><textarea data-field="biodata.address" rows="2" class="field-input"></textarea></div>
+          <div><label class="field-label">Partner Expectations (Optional)</label><input data-field="biodata.expectations" type="text" class="field-input" /></div>
+          <div class="flex items-center justify-between pt-2 border-t border-gray-100">
+            <span class="text-xs font-semibold text-slate-700">Profile Photo (Optional)</span>
+            <div class="flex items-center gap-2">
+              <label for="biodataPhotoInput" class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Upload Photo</label>
               <input id="biodataPhotoInput" type="file" accept="image/*" class="hidden" />
-              <button id="clearBiodataPhoto" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold hover:bg-red-100">Clear</button>
+              <button id="clearBiodataPhoto" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold">Remove</button>
             </div>
           </div>
         </form>
 
-        <!-- HRA Rent Receipt Form -->
-        <form id="formRent" class="doc-form hidden space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrTenant">Tenant Name</label>
-              <input data-field="rent.tenantName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrReceiptNo">Receipt Number</label>
-              <input data-field="rent.receiptNo" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
+        <!-- ==================== FORM 3: HRA RENT RECEIPT ==================== -->
+        <form id="form-rent" class="doc-form hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="field-label">Tenant Name</label><input data-field="rent.tenantName" type="text" class="field-input" /></div>
+            <div><label class="field-label">Receipt No.</label><input data-field="rent.receiptNo" type="text" class="field-input" /></div>
+            <div><label class="field-label">Monthly Rent (₹)</label><input data-field="rent.monthlyRent" type="number" min="0" step="100" class="field-input" /></div>
+            <div><label class="field-label">No. of Months</label><input data-field="rent.months" type="number" min="1" max="12" class="field-input" /></div>
+            <div><label class="field-label">Rent Period</label><input data-field="rent.period" type="text" class="field-input" /></div>
+            <div><label class="field-label">Receipt Date</label><input data-field="rent.receiptDate" type="date" class="field-input" /></div>
+            <div><label class="field-label">Landlord Name</label><input data-field="rent.landlordName" type="text" class="field-input" /></div>
+            <div><label class="field-label">Landlord PAN (Optional)</label><input data-field="rent.landlordPan" type="text" class="field-input uppercase" /></div>
           </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrAmount">Monthly Rent (₹)</label>
-              <input data-field="rent.monthlyRent" type="number" min="0" step="100" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrMonths">Number of Months</label>
-              <input data-field="rent.months" type="number" min="1" max="12" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrPeriod">Rent Period</label>
-              <input data-field="rent.period" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrDate">Receipt Date</label>
-              <input data-field="rent.receiptDate" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-          </div>
-
+          <div><label class="field-label">Property Address</label><textarea data-field="rent.address" rows="2" class="field-input"></textarea></div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrAddress">Rented Property Address</label>
-            <textarea data-field="rent.address" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrLandlord">Landlord Name</label>
-              <input data-field="rent.landlordName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrPan">Landlord PAN (Optional)</label>
-              <input data-field="rent.landlordPan" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrMode">Payment Mode</label>
-            <select data-field="rent.paymentMode" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <label class="field-label">Payment Mode</label>
+            <select data-field="rent.paymentMode" class="field-input">
               <option value="UPI / GPay / PhonePe">UPI / GPay / PhonePe</option>
               <option value="Bank Transfer (NEFT / IMPS)">Bank Transfer (NEFT / IMPS)</option>
               <option value="Cash">Cash</option>
@@ -367,196 +442,289 @@
           </div>
         </form>
 
-        <!-- Quick Resume Form -->
-        <form id="formResume" class="doc-form hidden space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="resName">Full Name</label>
-              <input data-field="resume.name" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="resRole">Target Role / Title</label>
-              <input data-field="resume.role" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
+        <!-- ==================== FORM 4: RESUME / CV ==================== -->
+        <form id="form-resume" class="doc-form hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="field-label">Full Name</label><input data-field="resume.name" type="text" class="field-input" /></div>
+            <div><label class="field-label">Job Title / Role</label><input data-field="resume.role" type="text" class="field-input" /></div>
+            <div><label class="field-label">Phone</label><input data-field="resume.phone" type="text" class="field-input" /></div>
+            <div><label class="field-label">Email</label><input data-field="resume.email" type="email" class="field-input" /></div>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="resPhone">Phone</label>
-              <input data-field="resume.phone" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="resEmail">Email</label>
-              <input data-field="resume.email" type="email" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="resCity">City</label>
-              <input data-field="resume.city" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="resSummary">Career Summary</label>
-            <textarea data-field="resume.summary" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="resSkills">Skills (comma separated)</label>
-            <input data-field="resume.skills" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="resEducation">Education (one item per line)</label>
-            <textarea data-field="resume.education" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="resExperience">Experience / Projects (one item per line)</label>
-            <textarea data-field="resume.experience" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="resLanguages">Languages Known</label>
-            <input data-field="resume.languages" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-          </div>
+          <div><label class="field-label">Location &amp; Links (City / LinkedIn / GitHub)</label><input data-field="resume.city" type="text" class="field-input" /></div>
+          <div><label class="field-label">Professional Summary</label><textarea data-field="resume.summary" rows="2" class="field-input"></textarea></div>
+          <div><label class="field-label">Key Skills (comma separated)</label><input data-field="resume.skills" type="text" class="field-input" /></div>
+          <div><label class="field-label">Experience &amp; Projects (one per line)</label><textarea data-field="resume.experience" rows="3" class="field-input"></textarea></div>
+          <div><label class="field-label">Education (one per line)</label><textarea data-field="resume.education" rows="3" class="field-input"></textarea></div>
+          <div><label class="field-label">Languages Known</label><input data-field="resume.languages" type="text" class="field-input" /></div>
         </form>
 
-        <!-- Primary Action Buttons -->
-        <div class="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-2.5">
-          <button id="downloadPdfBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition">
+        <!-- ==================== FORM 5: SIMPLE INVOICE / BILL ==================== -->
+        <form id="form-invoice" class="doc-form hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="field-label">Business / Shop Name</label><input data-field="invoice.shopName" type="text" class="field-input" /></div>
+            <div><label class="field-label">Invoice Number</label><input data-field="invoice.invoiceNo" type="text" class="field-input" /></div>
+            <div><label class="field-label">Shop Phone / City</label><input data-field="invoice.shopContact" type="text" class="field-input" /></div>
+            <div><label class="field-label">Invoice Date</label><input data-field="invoice.date" type="date" class="field-input" /></div>
+            <div><label class="field-label">Bill To (Customer Name)</label><input data-field="invoice.customerName" type="text" class="field-input" /></div>
+            <div><label class="field-label">Tax / GST (%)</label><input data-field="invoice.taxPercent" type="number" min="0" max="28" step="1" class="field-input" /></div>
+          </div>
+          <div><label class="field-label">Your UPI ID for Payment (Shown on Bill)</label><input data-field="invoice.upiNote" type="text" class="field-input" /></div>
+
+          <div class="pt-2 border-t border-gray-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">Line Items</span>
+              <button id="addInvoiceItemBtn" type="button" class="text-xs font-semibold text-teal-700 hover:text-teal-900 inline-flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Item
+              </button>
+            </div>
+            <div id="invoiceItemsContainer" class="space-y-2"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Sticky Bottom Action Bar -->
+      <div class="sticky bottom-0 bg-white border-t border-gray-200 p-4 space-y-2">
+        <div class="flex gap-2">
+          <button id="exportPdfBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition">
             <i data-lucide="download" class="w-4 h-4"></i>
-            <span id="downloadBtnText">Download PDF (Free)</span>
+            <span id="exportPdfText">Download Free PDF</span>
           </button>
-          <button id="copyTextBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition">
+          <button id="copySummaryBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition" title="Copy text for WhatsApp">
             <i data-lucide="copy" class="w-4 h-4"></i>
-            <span data-i18n="copyWhatsapp">Copy Text</span>
+            <span data-i18n="copyBtn">Copy</span>
           </button>
         </div>
-        <p id="printTip" class="mt-2.5 text-[11px] text-slate-500 text-center" data-i18n="printTip">
-          Tip: Choose "Save as PDF" in the print dialog for crisp Tamil &amp; English text.
-        </p>
+        <p class="text-[11px] text-slate-500 text-center" data-i18n="printHint">Select "Save as PDF" in Print dialog for crisp Tamil &amp; English fonts.</p>
       </div>
-    </section>
+    </aside>
 
-    <!-- Right Column: Live A4 Preview -->
-    <section id="previewWrapper" class="hidden lg:block lg:col-span-7">
-      <div class="no-print flex items-center justify-between mb-3">
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+    <!-- Right Live A4 Studio Canvas -->
+    <main id="previewPane" class="hidden lg:flex lg:col-span-7 xl:col-span-8 studio-canvas-bg flex-col items-center p-4 sm:p-6 lg:p-8 overflow-auto">
+      <!-- Studio Canvas Toolbar -->
+      <div class="no-print w-full max-w-[794px] flex flex-wrap items-center justify-between gap-2 mb-4 bg-white/90 backdrop-blur px-3.5 py-2 rounded-xl border border-gray-200 shadow-sm">
+        <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span data-i18n="livePreviewLabel">Live A4 Preview</span>
-        </span>
-        <span id="previewPlanBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Free Template</span>
+          <span class="text-xs font-bold text-slate-700" data-i18n="liveA4">Live A4 Document</span>
+          <span id="planPill" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">Free</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs">
+          <button type="button" data-zoom="0.82" class="zoom-btn px-2 py-1 rounded-md text-slate-600 hover:bg-slate-100 font-semibold">80%</button>
+          <button type="button" data-zoom="0.92" class="zoom-btn px-2 py-1 rounded-md text-slate-600 hover:bg-slate-100 font-semibold">90%</button>
+          <button type="button" data-zoom="1" class="zoom-btn px-2 py-1 rounded-md bg-slate-900 text-white font-semibold">100%</button>
+        </div>
       </div>
 
-      <div id="a4Preview" class="a4-sheet theme-classic rounded-xl p-6 sm:p-10 mx-auto">
-        <!-- Rendered dynamically by JS -->
+      <!-- The Printable A4 Sheet -->
+      <div id="a4Sheet" class="a4-sheet tpl-classic font-size-standard rounded-md p-8 sm:p-11">
+        <!-- Rendered dynamically -->
       </div>
-    </section>
-  </main>
+    </main>
+  </div>
 
-  <!-- UPI Pro Unlock Modal -->
-  <div id="upiModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
-      <button id="closeModalBtn" type="button" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close">
+  <!-- Production Pro UPI Unlock Modal (Zero Demo References) -->
+  <div id="proModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 relative">
+      <button id="closeProModal" type="button" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
-      <div class="flex items-center gap-2.5 mb-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">
           <i data-lucide="crown" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="text-base font-extrabold text-slate-900" data-i18n="modalTitle">Unlock Watermark-Free Pro PDF</h3>
-          <p class="text-xs text-slate-500" data-i18n="modalSubtitle">One-time ₹29 UPI payment • All Premium Templates</p>
+          <h3 class="text-base font-extrabold text-slate-900" data-i18n="proModalTitle">Unlock DocuTamil Pro</h3>
+          <p class="text-xs text-slate-500" data-i18n="proModalSub">One-time ₹29 UPI • All 6 Templates • Watermark-Free PDFs</p>
         </div>
       </div>
 
-      <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 text-center space-y-3 my-4">
-        <!-- Crisp Stylized UPI QR Card -->
-        <div class="inline-flex flex-col items-center bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
-          <svg viewBox="0 0 120 120" class="w-32 h-32 text-slate-900" aria-label="UPI QR Placeholder">
-            <rect width="120" height="120" fill="#ffffff" />
-            <rect x="8" y="8" width="32" height="32" fill="none" stroke="currentColor" stroke-width="6" />
-            <rect x="17" y="17" width="14" height="14" fill="currentColor" />
-            <rect x="80" y="8" width="32" height="32" fill="none" stroke="currentColor" stroke-width="6" />
-            <rect x="89" y="17" width="14" height="14" fill="currentColor" />
-            <rect x="8" y="80" width="32" height="32" fill="none" stroke="currentColor" stroke-width="6" />
-            <rect x="17" y="89" width="14" height="14" fill="currentColor" />
-            <rect x="48" y="12" width="8" height="8" fill="currentColor" />
-            <rect x="62" y="12" width="8" height="16" fill="currentColor" />
-            <rect x="48" y="28" width="16" height="8" fill="currentColor" />
-            <rect x="12" y="48" width="16" height="8" fill="currentColor" />
-            <rect x="36" y="48" width="12" height="12" fill="currentColor" />
-            <rect x="56" y="48" width="16" height="8" fill="currentColor" />
-            <rect x="80" y="48" width="12" height="20" fill="currentColor" />
-            <rect x="98" y="48" width="12" height="12" fill="currentColor" />
-            <rect x="12" y="64" width="24" height="8" fill="currentColor" />
-            <rect x="48" y="64" width="20" height="12" fill="currentColor" />
-            <rect x="96" y="68" width="14" height="10" fill="currentColor" />
-            <rect x="48" y="84" width="12" height="24" fill="currentColor" />
-            <rect x="68" y="84" width="20" height="8" fill="currentColor" />
-            <rect x="96" y="84" width="14" height="24" fill="currentColor" />
-            <rect x="68" y="100" width="20" height="8" fill="currentColor" />
-          </svg>
-          <span class="mt-2 text-[11px] font-bold text-slate-700" id="upiIdDisplay">yourname@upi</span>
+      <div class="bg-slate-50 rounded-xl border border-gray-200 p-4 space-y-3 mb-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-600">UPI ID</span>
+          <div class="flex items-center gap-2">
+            <span id="modalUpiId" class="font-mono font-bold text-slate-900"></span>
+            <button id="copyUpiIdBtn" type="button" class="px-2 py-1 rounded-md bg-white border border-gray-300 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">Copy</button>
+          </div>
         </div>
 
-        <div class="flex items-center justify-center gap-2">
-          <button id="copyUpiBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
-            Copy UPI ID
-          </button>
-          <a id="whatsappPayLink" href="https://wa.me/916369739798" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition">
-            Send Screenshot on WhatsApp
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <a id="upiDeepLink" href="#" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            <span>Pay ₹29 via UPI App</span>
+          </a>
+          <a id="waConfirmLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>Get Key on WhatsApp</span>
           </a>
         </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Pay ₹29 using GPay, PhonePe, or Paytm and share the payment screenshot on WhatsApp to receive your instant Pro Unlock Key.
+        </p>
       </div>
 
-      <!-- Unlock Code / Demo Test -->
-      <div class="space-y-2.5">
-        <label class="block text-xs font-semibold text-slate-700" data-i18n="unlockCodeLabel">Have an Unlock Code? (Demo code: PRO29)</label>
+      <div class="space-y-2">
+        <label class="field-label" data-i18n="proKeyLabel">Enter Pro Unlock Key</label>
         <div class="flex gap-2">
-          <input id="unlockCodeInput" type="text" placeholder="Enter PRO29" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <button id="applyCodeBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition" data-i18n="unlockBtn">Unlock</button>
+          <input id="proKeyInput" type="text" placeholder="Enter your unlock key" class="field-input uppercase font-mono" />
+          <button id="activateProBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold whitespace-nowrap transition" data-i18n="activateBtn">Activate</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Saved Drafts Modal -->
+  <div id="draftsModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-gray-200 relative">
+      <button id="closeDraftsModal" type="button" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-base font-extrabold text-slate-900 mb-1">Saved Drafts</h3>
+      <p class="text-xs text-slate-500 mb-4">Re-open your saved documents anytime from this device.</p>
+      <div id="draftsList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
   <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold">
-    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-    <span id="toastText">Saved</span>
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">Saved</span>
   </div>
 
   <script>
     // =========================================================================
-    // EASY NETLIFY MONETIZATION CONFIG — Replace with your real UPI & WhatsApp
+    // PRODUCTION CONFIG — Set your real UPI ID, WhatsApp, and Unlock Keys here
     // =========================================================================
     const APP_CONFIG = {
-      brandName: "DocuTamil",
+      brand: "DocuTamil",
       upiId: "karthikeyan24008@okaxis",
-      proPriceINR: 29,
+      proPrice: 29,
       whatsappNumber: "916369739798",
-      validUnlockCodes: ["PRO29", "TAMILPRO", "UNLOCK29"]
+      unlockKeys: ["DTPRO29", "TAMILPRO29", "VIP29"]
     };
 
-    const STORAGE_KEY = "docutamil_mvp_state_v1";
+    const STORAGE_KEY = "docutamil_studio_v2";
+    const DRAFTS_KEY = "docutamil_saved_drafts_v2";
+    const PRO_TEMPLATES = ["royal", "executive", "heritage", "emerald"];
+
+    const LEAVE_PRESETS = {
+      fever: {
+        en: {
+          subject: "Application for Medical / Fever Leave",
+          body: "I am writing to inform you that I am suffering from high fever and body ache since last night. The doctor has advised me to take complete rest for a few days to recover.\n\nKindly grant me leave for the mentioned dates. I will complete any pending work immediately upon my return."
+        },
+        ta: {
+          subject: "காய்ச்சல் / மருத்துவ விடுப்பு கோரும் விண்ணப்பம்",
+          body: "வணக்கம். எனக்கு நேற்று இரவு முதல் கடுமையான காய்ச்சல் மற்றும் உடல் சோர்வு ஏற்பட்டுள்ளதால் மருத்துவர் சில நாட்கள் ஓய்வு எடுக்க அறிவுறுத்தியுள்ளார்.\n\nஎனவே மேற்கண்ட நாட்களுக்கு எனக்கு மருத்துவ விடுப்பு வழங்குமாறு பணிவுடன் கேட்டுக்கொள்கிறேன். திரும்பி வந்தவுடன் நிலுவைப் பணிகளை முடித்துவிடுவேன்."
+        }
+      },
+      bank_work: {
+        en: {
+          subject: "Request for Leave for Urgent Bank Work",
+          body: "I kindly request you to grant me leave on the mentioned date as I need to visit my bank branch in person to complete urgent KYC verification and account-related documentation.\n\nAs the work requires my personal presence during banking hours, I request your kind approval."
+        },
+        ta: {
+          subject: "அவசர வங்கி வேலைக்கான விடுப்பு விண்ணப்பம்",
+          body: "வணக்கம். எனது வங்கிக் கணக்கு தொடர்பான KYC சரிபார்ப்பு மற்றும் முக்கிய ஆவணப் பணிகளுக்காக நான் நேரில் வங்கிக்குச் செல்ல வேண்டிய அவசியம் உள்ளது.\n\nவங்கி நேரங்களில் நேரில் செல்ல வேண்டியிருப்பதால், மேற்கண்ட நாளில் எனக்கு விடுப்பு வழங்குமாறு பணிவுடன் கேட்டுக்கொள்கிறேன்."
+        }
+      },
+      family_function: {
+        en: {
+          subject: "Leave Application for Family Function / Wedding",
+          body: "I would like to request leave for the mentioned dates to attend an important family wedding ceremony in my hometown.\n\nI have planned my current responsibilities in advance so that there is no disruption. Kindly approve my leave request."
+        },
+        ta: {
+          subject: "குடும்ப விழா / திருமணத்திற்கான விடுப்பு விண்ணப்பம்",
+          body: "வணக்கம். எங்கள் சொந்த ஊரில் நடைபெறும் முக்கிய குடும்ப திருமண விழாவில் கலந்துகொள்ள வேண்டியுள்ளதால் மேற்கண்ட நாட்களில் என்னால் வர இயலாது.\n\nஎனவே எனக்கு விடுப்பு வழங்கி அனுமதி அளிக்குமாறு அன்புடன் கேட்டுக்கொள்கிறேன்."
+        }
+      },
+      personal_urgent: {
+        en: {
+          subject: "Application for Personal / Urgent Leave",
+          body: "I am writing to request leave on the mentioned dates due to an urgent personal matter at home that requires my immediate attention.\n\nI assure you that I will resume my regular duties promptly after the leave period. Kindly grant me permission."
+        },
+        ta: {
+          subject: "தனிப்பட்ட அவசர வேலைக்கான விடுப்பு விண்ணப்பம்",
+          body: "வணக்கம். வீட்டில் ஏற்பட்ட அவசர தனிப்பட்ட பணி காரணமாக மேற்கண்ட நாட்களில் என்னால் பணிக்கு / வகுப்பிற்கு வர இயலாது.\n\nஎனவே தயவுசெய்து எனக்கு விடுப்பு வழங்குமாறு பணிவுடன் கேட்டுக்கொள்கிறேன்."
+        }
+      },
+      half_day: {
+        en: {
+          subject: "Request for Half-Day Leave Permission",
+          body: "I kindly request permission to take a half-day leave in the afternoon on the mentioned date due to a scheduled personal appointment.\n\nI will complete my morning tasks before leaving. Thank you for your understanding."
+        },
+        ta: {
+          subject: "அரை நாள் விடுப்பு அனுமதி கோரும் விண்ணப்பம்",
+          body: "வணக்கம். முக்கிய தனிப்பட்ட பணி காரணமாக மேற்கண்ட நாளில் பிற்பகல் அரை நாள் மட்டும் விடுப்பு தேவைப்படுகிறது.\n\nகாலைப் பணிகளை முடித்த பின் செல்ல அனுமதி வழங்குமாறு பணிவுடன் கேட்டுக்கொள்கிறேன்."
+        }
+      },
+      bonafide: {
+        en: {
+          subject: "Request for Bonafide Certificate",
+          body: "I am a regular student of your esteemed institution. I require a Bonafide Certificate for scholarship / passport / bank account verification purposes.\n\nI kindly request you to issue the Bonafide Certificate at the earliest convenience."
+        },
+        ta: {
+          subject: "போனஃபைட் சான்றிதழ் (Bonafide Certificate) கோரும் விண்ணப்பம்",
+          body: "வணக்கம். நான் தங்கள் நிறுவனத்தில் பயின்று வருகிறேன். கல்வி உதவித்தொகை / வங்கி கணக்கு / பாஸ்போர்ட் தேவைக்காக எனக்கு போனஃபைட் சான்றிதழ் அவசியமாகத் தேவைப்படுகிறது.\n\nஎனவே விரைவில் சான்றிதழ் வழங்கி உதவுமாறு பணிவுடன் கேட்டுக்கொள்கிறேன்."
+        }
+      },
+      tc_request: {
+        en: {
+          subject: "Application for Transfer Certificate (TC)",
+          body: "Having successfully completed my studies / due to relocation, I kindly request you to issue my Transfer Certificate (TC) and Conduct Certificate.\n\nI have cleared all library, lab, and fee dues. Kindly process my request at the earliest."
+        },
+        ta: {
+          subject: "மாற்றுச் சான்றிதழ் (Transfer Certificate) கோரும் விண்ணப்பம்",
+          body: "வணக்கம். எனது படிப்பு நிறைவடைந்ததால் / இடமாற்றம் காரணமாக எனக்கு மாற்றுச் சான்றிதழ் (TC) மற்றும் நன்னடத்தைச் சான்றிதழ் தேவைப்படுகிறது.\n\nஅனைத்து கட்டணங்களும் செலுத்தப்பட்டுவிட்டன. எனவே விரைவில் TC வழங்கி உதவுமாறு கேட்டுக்கொள்கிறேன்."
+        }
+      },
+      bank_kyc: {
+        en: {
+          subject: "Request for KYC Update / Mobile Number & ATM Service",
+          body: "I hold a savings account in your branch. I kindly request you to update my KYC details / registered mobile number (or issue a new ATM debit card) linked to my account.\n\nI have attached self-attested copies of my Aadhaar and PAN card for verification."
+        },
+        ta: {
+          subject: "வங்கிக் கணக்கு KYC / மொபைல் எண் மாற்றம் / ATM கோரிக்கை",
+          body: "வணக்கம். தங்கள் வங்கிக் கிளையில் எனக்கு சேமிப்புக் கணக்கு உள்ளது. எனது கணக்கில் KYC விவரங்கள் / மொபைல் எண் புதுப்பித்தல் (அல்லது புதிய ATM கார்டு) செய்து தருமாறு கேட்டுக்கொள்கிறேன்.\n\nசரிபார்ப்பிற்காக ஆதார் மற்றும் பான் கார்டு நகல்களை இணைத்துள்ளேன்."
+        }
+      }
+    };
+
+    const CONTEXT_RECIPIENTS = {
+      office: { en: "The HR Manager / Team Lead", ta: "மனிதவள மேலாளர் / குழுத் தலைவர்" },
+      college: { en: "The Head of Department / Principal", ta: "துறைத் தலைவர் / முதல்வர் அவர்கள்" },
+      school: { en: "The Class Teacher / Headmaster", ta: "வகுப்பு ஆசிரியர் / தலைமை ஆசிரியர் அவர்கள்" },
+      bank: { en: "The Branch Manager", ta: "கிளை மேலாளர் அவர்கள்" }
+    };
 
     const DEFAULT_DATA = {
+      leave: {
+        preset: "fever",
+        context: "office",
+        date: "2026-12-04",
+        fromName: "Karthik Subramanian",
+        fromRole: "Software Associate (ID: EMP-402)",
+        orgName: "Apex Tech Solutions Pvt. Ltd.",
+        city: "Chennai, Tamil Nadu",
+        leaveDates: "04 Dec 2026 to 05 Dec 2026 (2 Days)",
+        phone: "+91 98400 11223",
+        subject: LEAVE_PRESETS.fever.en.subject,
+        body: LEAVE_PRESETS.fever.en.body
+      },
       biodata: {
         name: "Aravind Kumar S.",
         dob: "14 May 1998 (28 Yrs)",
         height: "5 ft 9 in (175 cm)",
         rasi: "Simmam / Magam",
         education: "B.E. Computer Science",
-        job: "Software Engineer, TCS Chennai",
-        income: "₹12,00,000 / Year",
+        job: "Senior Engineer, Chennai",
+        income: "₹12,50,000 / Year",
         nativePlace: "Trichy, Tamil Nadu",
         father: "Sundaram R. (Business)",
         mother: "Lakshmi S. (Homemaker)",
         siblings: "1 Younger Sister (Unmarried)",
         phone: "+91 98765 43210",
         address: "No. 24, Anna Nagar, Trichy - 620018, Tamil Nadu",
+        expectations: "Well-educated, kind-hearted, and family-oriented partner.",
         photo: ""
       },
       rent: {
@@ -565,7 +733,7 @@
         monthlyRent: 14500,
         months: 3,
         period: "Oct 2026 to Dec 2026",
-        receiptDate: "2026-12-03",
+        receiptDate: "2026-12-04",
         address: "Flat 2B, Velachery Main Road, Chennai - 600042",
         landlordName: "Muruganandam K.",
         landlordPan: "ABCDE1234F",
@@ -573,231 +741,114 @@
       },
       resume: {
         name: "Kavya Selvam",
-        role: "Junior Data Analyst & Web Developer",
+        role: "Data Analyst & Web Developer",
         phone: "+91 98401 22334",
         email: "kavya.selvam@email.com",
         city: "Coimbatore, Tamil Nadu",
-        summary: "Detail-oriented graduate skilled in Python, SQL, Excel dashboards, and responsive web development. Passionate about building practical digital tools that solve everyday problems.",
-        skills: "HTML & CSS, JavaScript, Python, SQL, Power BI, MS Excel, Git",
+        summary: "Results-driven graduate experienced in Python, SQL, Excel automation, and modern web development. Focused on building fast, user-friendly applications.",
+        skills: "HTML5 & CSS3, JavaScript, Python, SQL, Power BI, MS Excel, Git",
+        experience: "Built Bilingual PDF & Utility Web Studio hosted on GitHub Pages\nData Analytics Intern — Automated weekly sales KPI dashboards using Python & Excel",
         education: "B.Tech AI & Data Science — Anna University (2022–2026) | CGPA: 8.6\nHigher Secondary (Class XII) — State Board | 93%",
-        experience: "Built Bilingual Financial Utility Web App hosted on Netlify with 1,200+ monthly users\nData Analytics Intern — Automated weekly sales reporting in Python & Excel",
         languages: "Tamil (Native), English (Fluent)"
+      },
+      invoice: {
+        shopName: "Sri Murugan Digital & Print Services",
+        invoiceNo: "INV-2026-084",
+        shopContact: "+91 98422 55667 • Trichy, TN",
+        date: "2026-12-04",
+        customerName: "Ramesh Textiles",
+        taxPercent: 0,
+        upiNote: "yourname@upi",
+        items: [
+          { desc: "Brochure Design & Print (100 Nos)", qty: 1, rate: 1200 },
+          { desc: "Business Card Printing (Premium)", qty: 2, rate: 450 }
+        ]
       }
     };
 
-    const UI_STRINGS = {
-      en: {
-        headerSubtitle: "Instant Tamil & English PDF Maker",
-        tabBiodata: "Marriage Bio-Data",
-        tabRent: "HRA Rent Receipt",
-        tabResume: "Quick Resume",
-        mobileEdit: "Edit Details",
-        mobilePreview: "Live PDF Preview",
-        styleHeading: "Template & Output Language",
-        resetSample: "Reset Sample",
-        docLangLabel: "PDF Document Language",
-        templateLabel: "Choose Template",
-        themeClassic: "Classic",
-        themeRoyal: "Royal Gold",
-        themeModern: "Modern",
-        tagFree: "FREE",
-        autoSaved: "Auto-saved",
-        copyWhatsapp: "Copy Text",
-        printTip: 'Tip: Choose "Save as PDF" in the print dialog for crisp Tamil & English text.',
-        livePreviewLabel: "Live A4 Preview",
-        modalTitle: "Unlock Watermark-Free Pro PDF",
-        modalSubtitle: "One-time ₹29 UPI payment • All Premium Templates",
-        unlockCodeLabel: "Have an Unlock Code? (Demo code: PRO29)",
-        unlockBtn: "Unlock",
-        bdName: "Full Name",
-        bdDob: "Date of Birth & Age",
-        bdHeight: "Height",
-        bdRasi: "Rasi & Star (Nakshatram)",
-        bdEducation: "Education",
-        bdJob: "Occupation & Company",
-        bdIncome: "Monthly / Annual Income",
-        bdNative: "Native Place",
-        bdFamilyHeading: "Family & Contact",
-        bdFather: "Father's Name & Occupation",
-        bdMother: "Mother's Name & Occupation",
-        bdSiblings: "Siblings",
-        bdPhone: "Contact Phone / WhatsApp",
-        bdAddress: "Address",
-        photoLabel: "Profile Photo (Optional)",
-        photoHint: "Stays private in your browser",
-        uploadPhoto: "Upload",
-        rrTenant: "Tenant Name",
-        rrReceiptNo: "Receipt Number",
-        rrAmount: "Monthly Rent (₹)",
-        rrMonths: "Number of Months",
-        rrPeriod: "Rent Period",
-        rrDate: "Receipt Date",
-        rrAddress: "Rented Property Address",
-        rrLandlord: "Landlord Name",
-        rrPan: "Landlord PAN (Optional)",
-        rrMode: "Payment Mode",
-        resName: "Full Name",
-        resRole: "Target Role / Title",
-        resPhone: "Phone",
-        resEmail: "Email",
-        resCity: "City",
-        resSummary: "Career Summary",
-        resSkills: "Skills (comma separated)",
-        resEducation: "Education (one item per line)",
-        resExperience: "Experience / Projects (one item per line)",
-        resLanguages: "Languages Known"
-      },
-      ta: {
-        headerSubtitle: "உடனடி தமிழ் & ஆங்கில PDF உருவாக்கி",
-        tabBiodata: "திருமண பயோ-டேட்டா",
-        tabRent: "வாடகை ரசீது (HRA)",
-        tabResume: "விரைவு ரெஸ்யூம்",
-        mobileEdit: "விவரங்கள்",
-        mobilePreview: "PDF முன்னோட்டம்",
-        styleHeading: "வடிவமைப்பு & PDF மொழி",
-        resetSample: "மாதிரி மீட்டமை",
-        docLangLabel: "PDF ஆவண மொழி",
-        templateLabel: "டெம்ப்ளேட் தேர்வு",
-        themeClassic: "கிளாசிக்",
-        themeRoyal: "ராயல் கோல்டு",
-        themeModern: "மாடர்ன்",
-        tagFree: "இலவசம்",
-        autoSaved: "சேமிக்கப்பட்டது",
-        copyWhatsapp: "நகலெடு",
-        printTip: 'குறிப்பு: Print திரையில் "Save as PDF" என்பதைத் தேர்வு செய்யவும்.',
-        livePreviewLabel: "நேரடி A4 முன்னோட்டம்",
-        modalTitle: "வாட்டர்மார்க் இல்லாத Pro PDF",
-        modalSubtitle: "ஒருமுறை ₹29 UPI கட்டணம் • அனைத்து பிரீமியம் வடிவமைப்புகள்",
-        unlockCodeLabel: "திறப்பு குறியீடு உள்ளதா? (டெமோ: PRO29)",
-        unlockBtn: "திறக்கவும்",
-        bdName: "முழு பெயர்",
-        bdDob: "பிறந்த தேதி & வயது",
-        bdHeight: "உயரம்",
-        bdRasi: "ராசி & நட்சத்திரம்",
-        bdEducation: "கல்வித் தகுதி",
-        bdJob: "பணி & நிறுவனம்",
-        bdIncome: "மாத / ஆண்டு வருமானம்",
-        bdNative: "சொந்த ஊர்",
-        bdFamilyHeading: "குடும்ப & தொடர்பு விவரம்",
-        bdFather: "தந்தை பெயர் & தொழில்",
-        bdMother: "தாய் பெயர் & தொழில்",
-        bdSiblings: "உடன்பிறந்தவர்கள்",
-        bdPhone: "தொலைபேசி / வாட்ஸ்அப்",
-        bdAddress: "முகவரி",
-        photoLabel: "புகைப்படம் (விருப்பம்)",
-        photoHint: "உங்கள் சாதனத்தில் மட்டும் இருக்கும்",
-        uploadPhoto: "பதிவேற்று",
-        rrTenant: "வாடகைதாரர் பெயர்",
-        rrReceiptNo: "ரசீது எண்",
-        rrAmount: "மாத வாடகை (₹)",
-        rrMonths: "மாதங்களின் எண்ணிக்கை",
-        rrPeriod: "வாடகை காலம்",
-        rrDate: "ரசீது தேதி",
-        rrAddress: "வாடகை வீட்டு முகவரி",
-        rrLandlord: "வீட்டு உரிமையாளர் பெயர்",
-        rrPan: "உரிமையாளர் PAN (விருப்பம்)",
-        rrMode: "கட்டண முறை",
-        resName: "முழு பெயர்",
-        resRole: "பதவி / தலைப்பு",
-        resPhone: "தொலைபேசி",
-        resEmail: "மின்னஞ்சல்",
-        resCity: "நகரம்",
-        resSummary: "தொழில் சுருக்கம்",
-        resSkills: "திறன்கள் (கமா இட்டு)",
-        resEducation: "கல்வித் தகுதி (வரிக்கு ஒன்று)",
-        resExperience: "அனுபவம் / திட்டங்கள் (வரிக்கு ஒன்று)",
-        resLanguages: "தெரிந்த மொழிகள்"
-      }
-    };
-
-    const DOC_LABELS = {
-      biodata: {
-        title: { en: "MARRIAGE BIO-DATA", ta: "திருமண சுயவிவரம் (பயோ-டேட்டா)", bi: "MARRIAGE BIO-DATA / திருமண சுயவிவரம்" },
-        personal: { en: "Personal Details", ta: "தனிப்பட்ட விவரங்கள்", bi: "Personal Details / தனிப்பட்ட விவரங்கள்" },
-        family: { en: "Family & Contact Details", ta: "குடும்ப மற்றும் தொடர்பு விவரங்கள்", bi: "Family & Contact / குடும்ப விவரங்கள்" },
-        name: { en: "Name", ta: "பெயர்", bi: "Name / பெயர்" },
-        dob: { en: "Date of Birth & Age", ta: "பிறந்த தேதி & வயது", bi: "DOB & Age / பிறந்த தேதி" },
-        height: { en: "Height", ta: "உயரம்", bi: "Height / உயரம்" },
-        rasi: { en: "Rasi & Star", ta: "ராசி & நட்சத்திரம்", bi: "Rasi & Star / ராசி & நட்சத்திரம்" },
-        education: { en: "Education", ta: "கல்வித் தகுதி", bi: "Education / கல்வி" },
-        job: { en: "Occupation", ta: "பணி / தொழில்", bi: "Occupation / பணி" },
-        income: { en: "Income", ta: "வருமானம்", bi: "Income / வருமானம்" },
-        nativePlace: { en: "Native Place", ta: "சொந்த ஊர்", bi: "Native Place / சொந்த ஊர்" },
-        father: { en: "Father", ta: "தந்தை", bi: "Father / தந்தை" },
-        mother: { en: "Mother", ta: "தாய்", bi: "Mother / தாய்" },
-        siblings: { en: "Siblings", ta: "உடன்பிறந்தவர்கள்", bi: "Siblings / உடன்பிறந்தவர்கள்" },
-        phone: { en: "Contact", ta: "தொடர்பு எண்", bi: "Contact / தொடர்பு" },
-        address: { en: "Address", ta: "முகவரி", bi: "Address / முகவரி" }
-      },
-      rent: {
-        title: { en: "HOUSE RENT RECEIPT", ta: "வீட்டு வாடகை ரசீது", bi: "HOUSE RENT RECEIPT / வீட்டு வாடகை ரசீது" },
-        subtitle: { en: "For Income Tax HRA Exemption", ta: "வருமான வரி HRA விலக்கிற்கானது", bi: "For Income Tax HRA / வருமான வரி HRA" },
-        receiptNo: { en: "Receipt No.", ta: "ரசீது எண்", bi: "Receipt No. / ரசீது எண்" },
-        date: { en: "Date", ta: "தேதி", bi: "Date / தேதி" },
-        receivedFrom: { en: "Received with thanks from", ta: "நன்றியுடன் பெறப்பட்டவர்", bi: "Received from / பெறப்பட்டவர்" },
-        amountLabel: { en: "Total Rent Received", ta: "பெறப்பட்ட மொத்த வாடகை", bi: "Total Rent / மொத்த வாடகை" },
-        periodLabel: { en: "Rent Period", ta: "வாடகை காலம்", bi: "Period / காலம்" },
-        addressLabel: { en: "Property Address", ta: "வீட்டு முகவரி", bi: "Property Address / முகவரி" },
-        modeLabel: { en: "Payment Mode", ta: "கட்டண முறை", bi: "Payment Mode / கட்டண முறை" },
-        landlordLabel: { en: "Landlord Name", ta: "உரிமையாளர் பெயர்", bi: "Landlord / உரிமையாளர்" },
-        panLabel: { en: "Landlord PAN", ta: "உரிமையாளர் PAN", bi: "Landlord PAN" },
-        signature: { en: "Signature of Landlord", ta: "வீட்டு உரிமையாளர் கையொப்பம்", bi: "Landlord Signature / கையொப்பம்" }
-      },
-      resume: {
-        summary: { en: "Career Summary", ta: "தொழில் சுருக்கம்", bi: "Career Summary / தொழில் சுருக்கம்" },
-        skills: { en: "Key Skills", ta: "முக்கிய திறன்கள்", bi: "Skills / திறன்கள்" },
-        education: { en: "Education", ta: "கல்வித் தகுதி", bi: "Education / கல்வித் தகுதி" },
-        experience: { en: "Experience & Projects", ta: "அனுபவம் & திட்டங்கள்", bi: "Experience & Projects / அனுபவம்" },
-        languages: { en: "Languages Known", ta: "தெரிந்த மொழிகள்", bi: "Languages / மொழிகள்" }
-      }
-    };
-
-    // Application State
     let state = {
       uiLang: "en",
-      docType: "biodata",
+      docType: "leave",
       docLang: "bi",
-      theme: "classic",
+      template: "classic",
+      accent: "#0f766e",
+      fontSize: "standard",
+      zoom: 1,
       isPro: false,
       mobileView: "edit",
       data: JSON.parse(JSON.stringify(DEFAULT_DATA))
     };
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.uiLang = parsed.uiLang || "en";
-          state.docType = parsed.docType || "biodata";
-          state.docLang = parsed.docLang || "bi";
-          state.theme = parsed.theme || "classic";
-          state.isPro = Boolean(parsed.isPro);
-          if (parsed.data) {
-            state.data.biodata = { ...DEFAULT_DATA.biodata, ...(parsed.data.biodata || {}) };
-            state.data.rent = { ...DEFAULT_DATA.rent, ...(parsed.data.rent || {}) };
-            state.data.resume = { ...DEFAULT_DATA.resume, ...(parsed.data.resume || {}) };
-          }
-        }
-      } catch (err) {
-        // Fallback to default in-memory state if storage is unavailable
+    const UI_I18N = {
+      en: {
+        headerTagline: "Tamil & English Document Studio",
+        draftsBtn: "Saved Drafts",
+        tabLeave: "Leave & Letters",
+        tabBiodata: "Marriage Bio-Data",
+        tabRent: "HRA Rent Receipt",
+        tabResume: "Resume / CV",
+        tabInvoice: "Invoice / Bill",
+        mobEdit: "Editor",
+        mobPreview: "A4 Preview",
+        designTitle: "Design & Language",
+        saveDraft: "Save Draft",
+        resetBtn: "Reset",
+        templatesLabel: "Templates (6 Styles)",
+        accentLabel: "Color",
+        copyBtn: "Copy",
+        printHint: 'Select "Save as PDF" in Print dialog for crisp Tamil & English fonts.',
+        liveA4: "Live A4 Document",
+        proModalTitle: "Unlock DocuTamil Pro",
+        proModalSub: "One-time ₹29 UPI • All 6 Templates • Watermark-Free PDFs",
+        proKeyLabel: "Enter Pro Unlock Key",
+        activateBtn: "Activate",
+        lvPresetLabel: "Letter Type (1-Click Ready Format)",
+        lvContext: "For Whom",
+        lvDate: "Letter Date",
+        lvFromName: "Your Name (From)",
+        lvFromDetails: "Role / Class / Roll or Emp ID",
+        lvOrg: "Company / College / Bank Name",
+        lvCity: "City / Branch",
+        lvDays: "Leave / Request Dates",
+        lvPhone: "Phone Number",
+        lvSubject: "Subject (Editable)",
+        lvBody: "Letter Body (Editable)"
+      },
+      ta: {
+        headerTagline: "தமிழ் & ஆங்கில ஆவண ஸ்டுடியோ",
+        draftsBtn: "சேமித்தவை",
+        tabLeave: "விடுப்பு & கடிதங்கள்",
+        tabBiodata: "திருமண பயோ-டேட்டா",
+        tabRent: "வாடகை ரசீது",
+        tabResume: "ரெஸ்யூம் / CV",
+        tabInvoice: "பில் / இன்வாய்ஸ்",
+        mobEdit: "விவரங்கள்",
+        mobPreview: "A4 முன்னோட்டம்",
+        designTitle: "வடிவமைப்பு & மொழி",
+        saveDraft: "சேமி",
+        resetBtn: "மீட்டமை",
+        templatesLabel: "டெம்ப்ளேட்கள் (6 வகைகள்)",
+        accentLabel: "நிறம்",
+        copyBtn: "நகலெடு",
+        printHint: 'Print திரையில் "Save as PDF" என்பதைத் தேர்வு செய்யவும்.',
+        liveA4: "நேரடி A4 ஆவணம்",
+        proModalTitle: "DocuTamil Pro திறக்கவும்",
+        proModalSub: "ஒருமுறை ₹29 UPI • 6 டெம்ப்ளேட்கள் • வாட்டர்மார்க் இல்லை",
+        proKeyLabel: "Pro திறப்பு குறியீடு (Unlock Key)",
+        activateBtn: "திறக்கவும்",
+        lvPresetLabel: "கடித வகை (1-கிளிக் தயார் வடிவம்)",
+        lvContext: "யாருக்கு",
+        lvDate: "தேதி",
+        lvFromName: "உங்கள் பெயர் (அனுப்புநர்)",
+        lvFromDetails: "பதவி / வகுப்பு / எண்",
+        lvOrg: "நிறுவனம் / கல்லூரி / வங்கி",
+        lvCity: "நகரம் / கிளை",
+        lvDays: "விடுப்பு / கோரிக்கை நாட்கள்",
+        lvPhone: "தொலைபேசி எண்",
+        lvSubject: "பொருள் (மாற்றலாம்)",
+        lvBody: "கடித விவரம் (மாற்றலாம்)"
       }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          uiLang: state.uiLang,
-          docType: state.docType,
-          docLang: state.docLang,
-          theme: state.theme,
-          isPro: state.isPro,
-          data: state.data
-        }));
-      } catch (err) {
-        // Ignore storage quota / sandbox restrictions
-      }
-    }
+    };
 
     function escapeHtml(str) {
       return String(str || "")
@@ -809,259 +860,413 @@
     }
 
     function formatINR(num) {
-      const val = Number(num);
-      if (!Number.isFinite(val) || val < 0) return "₹0";
-      return "₹" + val.toLocaleString("en-IN");
+      const n = Number(num);
+      if (!Number.isFinite(n) || n < 0) return "₹0";
+      return "₹" + Math.round(n).toLocaleString("en-IN");
+    }
+
+    // Indian Numbering System Amount to Words
+    function numberToIndianWords(num) {
+      const n = Math.floor(Math.abs(Number(num) || 0));
+      if (n === 0) return "Zero Rupees Only";
+      const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
+        "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+      const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+      const twoDigits = (x) => x < 20 ? ones[x] : (tens[Math.floor(x / 10)] + (x % 10 ? " " + ones[x % 10] : ""));
+      const threeDigits = (x) => {
+        const h = Math.floor(x / 100), r = x % 100;
+        return (h ? ones[h] + " Hundred" + (r ? " " : "") : "") + (r ? twoDigits(r) : "");
+      };
+      let res = "";
+      const crore = Math.floor(n / 10000000);
+      const lakh = Math.floor((n % 10000000) / 100000);
+      const thousand = Math.floor((n % 100000) / 1000);
+      const rest = n % 1000;
+      if (crore) res += threeDigits(crore) + " Crore ";
+      if (lakh) res += twoDigits(lakh) + " Lakh ";
+      if (thousand) res += twoDigits(thousand) + " Thousand ";
+      if (rest) res += threeDigits(rest);
+      return res.trim() + " Rupees Only";
     }
 
     function showToast(msg) {
-      const toast = document.getElementById("toast");
-      const text = document.getElementById("toastText");
-      text.textContent = msg;
-      toast.classList.remove("hidden");
-      toast.classList.add("flex");
+      const t = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      t.classList.remove("hidden");
+      t.classList.add("flex");
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-        toast.classList.remove("flex");
-      }, 2600);
+        t.classList.add("hidden");
+        t.classList.remove("flex");
+      }, 2500);
     }
 
-    function applyUiLanguage() {
-      const dict = UI_STRINGS[state.uiLang] || UI_STRINGS.en;
-      document.getElementById("headerSubtitle").textContent = dict.headerSubtitle;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-
-      const enBtn = document.getElementById("langBtnEn");
-      const taBtn = document.getElementById("langBtnTa");
-      if (state.uiLang === "en") {
-        enBtn.className = "px-2.5 py-1 text-xs font-semibold rounded-md transition bg-white text-teal-700 shadow-sm";
-        taBtn.className = "px-2.5 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900";
-      } else {
-        taBtn.className = "px-2.5 py-1 text-xs font-semibold rounded-md transition bg-white text-teal-700 shadow-sm";
-        enBtn.className = "px-2.5 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900";
-      }
-      updateProUi();
-    }
-
-    function populateFormsFromState() {
-      document.querySelectorAll("[data-field]").forEach((input) => {
-        const [section, field] = input.getAttribute("data-field").split(".");
-        if (state.data[section] && state.data[section][field] !== undefined) {
-          input.value = state.data[section][field];
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state.uiLang = p.uiLang || "en";
+          state.docType = p.docType || "leave";
+          state.docLang = p.docLang || "bi";
+          state.template = p.template || "classic";
+          state.accent = p.accent || "#0f766e";
+          state.fontSize = p.fontSize || "standard";
+          state.isPro = Boolean(p.isPro);
+          if (p.data) {
+            ["leave", "biodata", "rent", "resume", "invoice"].forEach((k) => {
+              if (p.data[k]) state.data[k] = { ...DEFAULT_DATA[k], ...p.data[k] };
+            });
+            if (!Array.isArray(state.data.invoice.items) || state.data.invoice.items.length === 0) {
+              state.data.invoice.items = JSON.parse(JSON.stringify(DEFAULT_DATA.invoice.items));
+            }
+          }
         }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          uiLang: state.uiLang,
+          docType: state.docType,
+          docLang: state.docLang,
+          template: state.template,
+          accent: state.accent,
+          fontSize: state.fontSize,
+          isPro: state.isPro,
+          data: state.data
+        }));
+      } catch (e) {}
+    }
+
+    function getDrafts() {
+      try {
+        return JSON.parse(localStorage.getItem(DRAFTS_KEY) || "[]");
+      } catch (e) { return []; }
+    }
+
+    function saveDrafts(list) {
+      try { localStorage.setItem(DRAFTS_KEY, JSON.stringify(list)); } catch (e) {}
+      document.getElementById("draftsCountBadge").textContent = String(list.length);
+    }
+
+    function applyLeavePreset(presetKey) {
+      const preset = LEAVE_PRESETS[presetKey];
+      if (!preset) return;
+      state.data.leave.preset = presetKey;
+      const useTa = state.docLang === "ta";
+      state.data.leave.subject = useTa ? preset.ta.subject : preset.en.subject;
+      state.data.leave.body = useTa ? preset.ta.body : preset.en.body;
+      if (presetKey === "bank_kyc") state.data.leave.context = "bank";
+      else if (presetKey === "bonafide" || presetKey === "tc_request") state.data.leave.context = "college";
+      populateForms();
+      saveState();
+      renderPreview();
+    }
+
+    function applyUiStrings() {
+      const dict = UI_I18N[state.uiLang] || UI_I18N.en;
+      document.getElementById("headerTagline").textContent = dict.headerTagline;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
       });
-      const clearBtn = document.getElementById("clearBiodataPhoto");
-      if (state.data.biodata.photo) {
-        clearBtn.classList.remove("hidden");
+      document.getElementById("uiLangEn").className = state.uiLang === "en"
+        ? "px-2.5 py-1 text-xs font-semibold rounded-md transition bg-white text-slate-900 shadow-sm"
+        : "px-2.5 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900";
+      document.getElementById("uiLangTa").className = state.uiLang === "ta"
+        ? "px-2.5 py-1 text-xs font-semibold rounded-md transition bg-white text-slate-900 shadow-sm"
+        : "px-2.5 py-1 text-xs font-semibold rounded-md transition text-slate-600 hover:text-slate-900";
+      syncProUi();
+    }
+
+    function syncProUi() {
+      const isLocked = PRO_TEMPLATES.includes(state.template) && !state.isPro;
+      const headerBtn = document.getElementById("headerProBtn");
+      const headerText = document.getElementById("headerProText");
+      const exportText = document.getElementById("exportPdfText");
+      const pill = document.getElementById("planPill");
+
+      if (state.isPro) {
+        headerBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200";
+        headerText.textContent = state.uiLang === "ta" ? "Pro செயல்படுகிறது" : "Pro Active";
+        document.querySelectorAll(".pro-badge-text").forEach((b) => {
+          b.textContent = "PRO";
+          b.className = "text-[9.5px] font-semibold text-emerald-700 pro-badge-text";
+        });
       } else {
-        clearBtn.classList.add("hidden");
+        headerBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition";
+        headerText.textContent = `Pro ₹${APP_CONFIG.proPrice}`;      }
+
+      if (isLocked) {
+        exportText.textContent = state.uiLang === "ta"
+          ? `Pro திறந்து PDF பதிவிறக்கவும் (₹${APP_CONFIG.proPrice})`
+          : `Unlock Pro & Download PDF (₹${APP_CONFIG.proPrice})`;
+        pill.textContent = "Pro Template";
+        pill.className = "text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200";
+      } else {
+        exportText.textContent = state.isPro
+          ? (state.uiLang === "ta" ? "Pro PDF பதிவிறக்கவும்" : "Download Pro PDF")
+          : (state.uiLang === "ta" ? "இலவச PDF பதிவிறக்கவும்" : "Download Free PDF");
+        pill.textContent = state.isPro ? "Pro — Clean" : "Free";
+        pill.className = "text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200";
       }
     }
 
-    function updateTabsAndControls() {
+    function syncControls() {
+      document.documentElement.style.setProperty("--accent", state.accent);
+
       document.querySelectorAll(".doc-tab").forEach((btn) => {
         const active = btn.getAttribute("data-doc") === state.docType;
         btn.className = active
-          ? "doc-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-teal-600 text-white shadow-sm"
-          : "doc-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200";
+          ? "doc-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-white"
+          : "doc-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100";
       });
 
-      document.getElementById("formBiodata").classList.toggle("hidden", state.docType !== "biodata");
-      document.getElementById("formRent").classList.toggle("hidden", state.docType !== "rent");
-      document.getElementById("formResume").classList.toggle("hidden", state.docType !== "resume");
+      document.querySelectorAll(".doc-form").forEach((f) => {
+        f.classList.toggle("hidden", f.id !== `form-${state.docType}`);
+      });
 
       document.querySelectorAll(".doclang-btn").forEach((btn) => {
         const active = btn.getAttribute("data-doclang") === state.docLang;
         btn.className = active
-          ? "doclang-btn py-2 px-2 rounded-xl text-xs font-semibold border transition border-teal-600 bg-teal-50 text-teal-800"
-          : "doclang-btn py-2 px-2 rounded-xl text-xs font-semibold border transition border-slate-200 bg-white text-slate-700 hover:bg-slate-50";
+          ? "doclang-btn py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-900 shadow-sm"
+          : "doclang-btn py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900";
       });
 
-      document.querySelectorAll(".theme-btn").forEach((btn) => {
-        const active = btn.getAttribute("data-theme") === state.theme;
+      document.querySelectorAll(".tpl-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-tpl") === state.template;
         btn.className = active
-          ? "theme-btn flex flex-col items-center p-2.5 rounded-xl border-2 transition border-teal-600 bg-teal-50/60"
-          : "theme-btn flex flex-col items-center p-2.5 rounded-xl border-2 transition border-slate-200 bg-white hover:border-slate-300";
+          ? "tpl-btn p-2 rounded-xl border-2 border-slate-900 bg-slate-50 text-left transition"
+          : "tpl-btn p-2 rounded-xl border border-gray-200 bg-white hover:border-gray-300 text-left transition";
       });
 
-      updateProUi();
+      document.querySelectorAll(".color-dot").forEach((dot) => {
+        const active = dot.getAttribute("data-color") === state.accent;
+        dot.classList.toggle("ring-2", active);
+        dot.classList.toggle("ring-offset-1", active);
+        dot.classList.toggle("ring-slate-900", active);
+      });
+
+      document.querySelectorAll(".fsize-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-fsize") === state.fontSize;
+        btn.className = active
+          ? "fsize-btn px-2 py-0.5 rounded-md bg-white text-slate-900 shadow-sm"
+          : "fsize-btn px-2 py-0.5 rounded-md text-slate-600";
+      });
+
+      document.querySelectorAll(".zoom-btn").forEach((btn) => {
+        const active = Number(btn.getAttribute("data-zoom")) === state.zoom;
+        btn.className = active
+          ? "zoom-btn px-2 py-1 rounded-md bg-slate-900 text-white font-semibold"
+          : "zoom-btn px-2 py-1 rounded-md text-slate-600 hover:bg-slate-100 font-semibold";
+      });
+
+      syncProUi();
     }
 
-    function updateProUi() {
-      const isPremiumLocked = state.theme !== "classic" && !state.isPro;
-      const headerBtn = document.getElementById("headerProBtn");
-      const headerLabel = document.getElementById("headerProLabel");
-      const downloadBtnText = document.getElementById("downloadBtnText");
-      const previewBadge = document.getElementById("previewPlanBadge");
-
-      if (state.isPro) {
-        headerBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
-        headerLabel.textContent = state.uiLang === "ta" ? "Pro திறக்கப்பட்டது" : "Pro Unlocked";
-        document.querySelectorAll(".pro-tag").forEach((el) => {
-          el.textContent = state.uiLang === "ta" ? "திறக்கப்பட்டது" : "UNLOCKED";
-          el.className = "text-[10px] font-semibold text-emerald-700 mt-0.5 pro-tag";
-        });
-      } else {
-        headerBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition";
-        headerLabel.textContent = state.uiLang === "ta" ? "Pro திறக்க ₹29" : `Unlock Pro ₹${APP_CONFIG.proPriceINR}`;
-      }
-
-      if (isPremiumLocked) {
-        downloadBtnText.textContent = state.uiLang === "ta"
-          ? `₹${APP_CONFIG.proPriceINR} செலுத்தி Pro PDF பதிவிறக்கவும்`
-          : `Unlock & Download Pro PDF (₹${APP_CONFIG.proPriceINR})`;
-        previewBadge.textContent = state.uiLang === "ta" ? "Pro முன்னோட்டம்" : "Pro Preview (Watermark)";
-        previewBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200";
-      } else {
-        downloadBtnText.textContent = state.isPro
-          ? (state.uiLang === "ta" ? "Pro PDF பதிவிறக்கவும்" : "Download Clean Pro PDF")
-          : (state.uiLang === "ta" ? "இலவச PDF பதிவிறக்கவும்" : "Download Free PDF");
-        previewBadge.textContent = state.isPro
-          ? (state.uiLang === "ta" ? "Pro — வாட்டர்மார்க் இல்லை" : "Pro — No Watermark")
-          : (state.uiLang === "ta" ? "இலவச டெம்ப்ளேட்" : "Free Template");
-        previewBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
-      }
+    function populateForms() {
+      document.querySelectorAll("[data-field]").forEach((el) => {
+        const [sec, key] = el.getAttribute("data-field").split(".");
+        if (state.data[sec] && state.data[sec][key] !== undefined) {
+          el.value = state.data[sec][key];
+        }
+      });
+      document.getElementById("leavePresetSelect").value = state.data.leave.preset;
+      document.getElementById("leaveContextSelect").value = state.data.leave.context;
+      document.getElementById("clearBiodataPhoto").classList.toggle("hidden", !state.data.biodata.photo);
+      renderInvoiceItemsEditor();
     }
 
-    function renderBiodataHtml() {
-      const d = state.data.biodata;
-      const L = DOC_LABELS.biodata;
-      const lang = state.docLang;
-      const accentTitle = state.theme === "royal"
-        ? "text-red-900"
-        : state.theme === "modern"
-          ? "text-teal-800"
-          : "text-slate-900";
-      const sectionBg = state.theme === "royal"
-        ? "bg-amber-50/80 text-red-900 border-amber-200"
-        : state.theme === "modern"
-          ? "bg-teal-50 text-teal-900 border-teal-200"
-          : "bg-slate-100 text-slate-800 border-slate-200";
-
-      const row = (label, value) => `
-        <div class="grid grid-cols-12 py-2 border-b border-slate-100 text-sm">
-          <div class="col-span-5 font-semibold text-slate-600 pr-2">${escapeHtml(label)}</div>
-          <div class="col-span-7 font-medium text-slate-900 break-words">${escapeHtml(value || "—")}</div>
+    function renderInvoiceItemsEditor() {
+      const container = document.getElementById("invoiceItemsContainer");
+      container.innerHTML = state.data.invoice.items.map((item, idx) => `
+        <div class="grid grid-cols-12 gap-1.5 items-center bg-slate-50 p-2 rounded-lg border border-gray-200">
+          <input data-inv-idx="${idx}" data-inv-key="desc" type="text" value="${escapeHtml(item.desc)}" placeholder="Item description" class="col-span-6 field-input !py-1.5 !text-xs" />
+          <input data-inv-idx="${idx}" data-inv-key="qty" type="number" min="1" value="${Number(item.qty) || 1}" class="col-span-2 field-input !py-1.5 !text-xs" />
+          <input data-inv-idx="${idx}" data-inv-key="rate" type="number" min="0" value="${Number(item.rate) || 0}" class="col-span-3 field-input !py-1.5 !text-xs" />
+          <button type="button" data-inv-del="${idx}" class="col-span-1 flex justify-center text-slate-400 hover:text-red-600" aria-label="Delete">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
         </div>
-      `;
+      `).join("");
+      if (window.lucide) window.lucide.createIcons();
+    }
 
-      const photoBlock = d.photo
-        ? `<img src="${d.photo}" alt="Profile" class="w-28 h-32 object-cover rounded-xl border-2 border-amber-200 shadow-sm shrink-0" />`
-        : `<div class="w-24 h-28 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-slate-400 text-[10px] shrink-0 text-center p-2">
-            <span>Photo</span>
-            <span>புகைப்படம்</span>
+    function renderLeaveSheet() {
+      const d = state.data.leave;
+      const lang = state.docLang;
+      const rec = CONTEXT_RECIPIENTS[d.context] || CONTEXT_RECIPIENTS.office;
+      const toTitle = lang === "ta" ? rec.ta : lang === "bi" ? `${rec.en} / ${rec.ta}` : rec.en;
+      const fromLbl = lang === "ta" ? "அனுப்புநர்" : lang === "bi" ? "From / அனுப்புநர்" : "From";
+      const toLbl = lang === "ta" ? "பெறுநர்" : lang === "bi" ? "To / பெறுநர்" : "To";
+      const subLbl = lang === "ta" ? "பொருள்" : lang === "bi" ? "Subject / பொருள்" : "Subject";
+      const salutation = lang === "ta" ? "மதிப்பிற்குரிய ஐயா / அம்மா," : lang === "bi" ? "Respected Sir / Madam (மதிப்பிற்குரிய ஐயா / அம்மா)," : "Respected Sir / Madam,";
+      const thanks = lang === "ta" ? "நன்றி," : lang === "bi" ? "Thanking you / நன்றி," : "Thanking you,";
+      const yours = lang === "ta" ? "தங்கள் உண்மையுள்ள," : lang === "bi" ? "Yours sincerely / தங்கள் உண்மையுள்ள," : "Yours sincerely,";
+      const dateLbl = lang === "ta" ? "தேதி" : lang === "bi" ? "Date / தேதி" : "Date";
+      const periodLbl = lang === "ta" ? "விடுப்பு / கோரிக்கை நாட்கள்" : lang === "bi" ? "Dates / நாட்கள்" : "Dates";
+
+      const preset = LEAVE_PRESETS[d.preset] || LEAVE_PRESETS.fever;
+      const secondaryTaBody = lang === "bi" && d.body === preset.en.body
+        ? `<div class="mt-4 pt-4 border-t border-dashed border-gray-200 text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(preset.ta.body)}</div>`
+        : "";
+
+      const headerBar = state.template === "executive"
+        ? `<div class="bg-slate-900 text-white -mx-8 sm:-mx-11 -mt-8 sm:-mt-11 px-8 sm:px-11 py-5 mb-6 flex justify-between items-center">
+            <div><div class="text-xs uppercase tracking-widest text-slate-300">${escapeHtml(d.orgName)}</div><h2 class="text-lg font-bold mt-0.5">${escapeHtml(subLbl)}</h2></div>
+            <div class="text-right text-xs text-slate-300">${escapeHtml(dateLbl)}: ${escapeHtml(d.date)}</div>
+          </div>`
+        : `<div class="flex justify-between items-start pb-4 mb-6 border-b-2" style="border-color: var(--accent)">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent)">${escapeHtml(d.orgName)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(d.city)}</div>
+            </div>
+            <div class="text-right text-xs font-semibold text-slate-700">${escapeHtml(dateLbl)}: ${escapeHtml(d.date)}</div>
           </div>`;
 
       return `
-        <div class="relative z-10">
-          ${state.theme === "royal" ? `<div class="text-center text-amber-700 text-xs font-bold tracking-widest mb-1">✦ உ / SHUBHAM ✦</div>` : ""}
-          <div class="text-center pb-5 border-b-2 ${state.theme === "royal" ? "border-amber-300" : "border-slate-200"}">
-            <h2 class="text-xl sm:text-2xl font-extrabold tracking-wide ${accentTitle}">${escapeHtml(L.title[lang])}</h2>
+        <div class="relative z-10 space-y-5 text-slate-800">
+          ${headerBar}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">${escapeHtml(fromLbl)}</div>
+              <div class="font-bold text-slate-900">${escapeHtml(d.fromName)}</div>
+              <div class="text-slate-600">${escapeHtml(d.fromRole)}</div>
+              <div class="text-slate-600">${escapeHtml(d.orgName)}</div>
+              ${d.phone ? `<div class="text-slate-500 text-xs mt-0.5">${escapeHtml(d.phone)}</div>` : ""}
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">${escapeHtml(toLbl)}</div>
+              <div class="font-bold text-slate-900">${escapeHtml(toTitle)}</div>
+              <div class="text-slate-600">${escapeHtml(d.orgName)}</div>
+              <div class="text-slate-600">${escapeHtml(d.city)}</div>
+            </div>
           </div>
 
-          <div class="mt-6 flex items-start justify-between gap-5">
-            <div class="flex-1">
-              <div class="px-3 py-1.5 rounded-lg border text-xs font-bold uppercase tracking-wider mb-2 ${sectionBg}">
-                ${escapeHtml(L.personal[lang])}
-              </div>
-              ${row(L.name[lang], d.name)}
-              ${row(L.dob[lang], d.dob)}
-              ${row(L.height[lang], d.height)}
-              ${row(L.rasi[lang], d.rasi)}
-              ${row(L.education[lang], d.education)}
-              ${row(L.job[lang], d.job)}
-              ${row(L.income[lang], d.income)}
-              ${row(L.nativePlace[lang], d.nativePlace)}
-            </div>
-            ${photoBlock}
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <span class="font-bold text-slate-900">${escapeHtml(subLbl)}:</span>
+            <span class="font-semibold text-slate-800 ml-1">${escapeHtml(d.subject)}</span>
+            ${d.leaveDates ? `<div class="text-xs text-slate-600 mt-1"><strong>${escapeHtml(periodLbl)}:</strong> ${escapeHtml(d.leaveDates)}</div>` : ""}
           </div>
 
-          <div class="mt-6">
-            <div class="px-3 py-1.5 rounded-lg border text-xs font-bold uppercase tracking-wider mb-2 ${sectionBg}">
-              ${escapeHtml(L.family[lang])}
+          <div class="space-y-3 pt-1 leading-relaxed">
+            <p class="font-semibold text-slate-900">${escapeHtml(salutation)}</p>
+            <div class="whitespace-pre-line text-slate-800">${escapeHtml(d.body)}</div>
+            ${secondaryTaBody}
+          </div>
+
+          <div class="pt-10 flex justify-between items-end">
+            <div class="text-xs text-slate-500">${escapeHtml(d.city)}<br/>${escapeHtml(d.date)}</div>
+            <div class="text-right">
+              <div class="text-slate-600 mb-8">${escapeHtml(thanks)}<br/>${escapeHtml(yours)}</div>
+              <div class="font-bold text-slate-900 border-t border-slate-400 pt-1.5 min-w-[160px]">${escapeHtml(d.fromName)}</div>
             </div>
-            ${row(L.father[lang], d.father)}
-            ${row(L.mother[lang], d.mother)}
-            ${row(L.siblings[lang], d.siblings)}
-            ${row(L.phone[lang], d.phone)}
-            ${row(L.address[lang], d.address)}
           </div>
         </div>
       `;
     }
 
-    function renderRentHtml() {
+    function renderBiodataSheet() {
+      const d = state.data.biodata;
+      const lang = state.docLang;
+      const L = (en, ta) => lang === "ta" ? ta : lang === "bi" ? `${en} / ${ta}` : en;
+      const row = (label, val) => `
+        <div class="grid grid-cols-12 py-2 border-b border-slate-100">
+          <div class="col-span-5 font-semibold text-slate-600 pr-2">${escapeHtml(label)}</div>
+          <div class="col-span-7 font-medium text-slate-900 break-words">${escapeHtml(val || "—")}</div>
+        </div>
+      `;
+      const photoHtml = d.photo
+        ? `<img src="${d.photo}" alt="Photo" class="w-28 h-36 object-cover rounded-lg border-2 shadow-sm shrink-0" style="border-color: var(--accent)" />`
+        : "";
+
+      return `
+        <div class="relative z-10 space-y-5">
+          <div class="text-center pb-4 border-b-2" style="border-color: var(--accent)">
+            ${(state.template === "royal" || state.template === "heritage") ? `<div class="text-xs font-bold tracking-widest text-amber-700 mb-1">✦ உ • SHUBHAM ✦</div>` : ""}
+            <h2 class="text-2xl font-extrabold tracking-wide" style="color: var(--accent)">${escapeHtml(L("MARRIAGE BIO-DATA", "திருமண சுயவிவரம்"))}</h2>
+          </div>
+
+          <div class="flex items-start justify-between gap-5">
+            <div class="flex-1">
+              <div class="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-md bg-slate-100 text-slate-800 mb-2">${escapeHtml(L("Personal Details", "தனிப்பட்ட விவரங்கள்"))}</div>
+              ${row(L("Name", "பெயர்"), d.name)}
+              ${row(L("DOB & Age", "பிறந்த தேதி & வயது"), d.dob)}
+              ${row(L("Height", "உயரம்"), d.height)}
+              ${row(L("Rasi & Star", "ராசி & நட்சத்திரம்"), d.rasi)}
+              ${row(L("Education", "கல்வித் தகுதி"), d.education)}
+              ${row(L("Occupation", "பணி / தொழில்"), d.job)}
+              ${row(L("Income", "வருமானம்"), d.income)}
+              ${row(L("Native Place", "சொந்த ஊர்"), d.nativePlace)}
+            </div>
+            ${photoHtml}
+          </div>
+
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-md bg-slate-100 text-slate-800 mb-2">${escapeHtml(L("Family & Contact", "குடும்ப & தொடர்பு விவரம்"))}</div>
+            ${row(L("Father", "தந்தை"), d.father)}
+            ${row(L("Mother", "தாய்"), d.mother)}
+            ${row(L("Siblings", "உடன்பிறந்தவர்கள்"), d.siblings)}
+            ${row(L("Phone", "தொலைபேசி"), d.phone)}
+            ${row(L("Address", "முகவரி"), d.address)}
+            ${d.expectations ? row(L("Expectations", "எதிர்பார்ப்பு"), d.expectations) : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRentSheet() {
       const d = state.data.rent;
-      const L = DOC_LABELS.rent;
-      const lang = state.docLang;      const monthly = Math.max(0, Number(d.monthlyRent) || 0);
+      const lang = state.docLang;
+      const L = (en, ta) => lang === "ta" ? ta : lang === "bi" ? `${en} / ${ta}` : en;
+      const monthly = Math.max(0, Number(d.monthlyRent) || 0);
       const months = Math.max(1, Number(d.months) || 1);
       const total = monthly * months;
 
-      const accentBorder = state.theme === "royal"
-        ? "border-red-800 text-red-900"
-        : state.theme === "modern"
-          ? "border-teal-700 text-teal-800"
-          : "border-slate-800 text-slate-900";
-
       return `
         <div class="relative z-10 space-y-6">
-          <div class="flex items-start justify-between border-b-2 pb-4 ${accentBorder}">
+          <div class="flex justify-between items-start pb-4 border-b-2" style="border-color: var(--accent)">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold tracking-wide">${escapeHtml(L.title[lang])}</h2>
-              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(L.subtitle[lang])}</p>
+              <h2 class="text-2xl font-extrabold" style="color: var(--accent)">${escapeHtml(L("HOUSE RENT RECEIPT", "வீட்டு வாடகை ரசீது"))}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(L("For Income Tax HRA Exemption", "வருமான வரி HRA விலக்கிற்கானது"))}</p>
             </div>
             <div class="text-right text-xs space-y-1 text-slate-700">
-              <div><span class="font-semibold">${escapeHtml(L.receiptNo[lang])}:</span> ${escapeHtml(d.receiptNo)}</div>
-              <div><span class="font-semibold">${escapeHtml(L.date[lang])}:</span> ${escapeHtml(d.receiptDate)}</div>
+              <div><strong>${escapeHtml(L("Receipt No", "ரசீது எண்"))}:</strong> ${escapeHtml(d.receiptNo)}</div>
+              <div><strong>${escapeHtml(L("Date", "தேதி"))}:</strong> ${escapeHtml(d.receiptDate)}</div>
             </div>
           </div>
 
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 space-y-3 text-sm leading-relaxed text-slate-800">
-            <p>
-              <span class="text-slate-500">${escapeHtml(L.receivedFrom[lang])}:</span>
-              <strong class="text-slate-900 text-base ml-1">${escapeHtml(d.tenantName)}</strong>
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+            <div><span class="text-slate-500">${escapeHtml(L("Received with thanks from", "நன்றியுடன் பெறப்பட்டவர்"))}:</span> <strong class="text-slate-900 text-base ml-1">${escapeHtml(d.tenantName)}</strong></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div class="bg-white rounded-lg border border-slate-200 p-3">
-                <div class="text-[11px] font-semibold text-slate-500">${escapeHtml(L.amountLabel[lang])}</div>
-                <div class="text-xl font-extrabold text-teal-700 mt-0.5">${formatINR(total)}</div>
+                <div class="text-[11px] font-semibold text-slate-500">${escapeHtml(L("Total Rent Received", "மொத்த வாடகை"))}</div>
+                <div class="text-2xl font-extrabold mt-0.5" style="color: var(--accent)">${formatINR(total)}</div>
                 <div class="text-[11px] text-slate-500 mt-0.5">${formatINR(monthly)} × ${months} mo</div>
               </div>
               <div class="bg-white rounded-lg border border-slate-200 p-3">
-                <div class="text-[11px] font-semibold text-slate-500">${escapeHtml(L.periodLabel[lang])}</div>
-                <div class="text-sm font-bold text-slate-900 mt-1">${escapeHtml(d.period)}</div>
+                <div class="text-[11px] font-semibold text-slate-500">${escapeHtml(L("Rent Period", "வாடகை காலம்"))}</div>
+                <div class="font-bold text-slate-900 mt-1">${escapeHtml(d.period)}</div>
                 <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(d.paymentMode)}</div>
               </div>
             </div>
+            <div class="text-xs text-slate-700 pt-1"><strong>In Words:</strong> ${escapeHtml(numberToIndianWords(total))}</div>
           </div>
 
-          <div class="space-y-3 text-sm">
-            <div class="grid grid-cols-12 py-2 border-b border-slate-100">
-              <div class="col-span-4 font-semibold text-slate-600">${escapeHtml(L.addressLabel[lang])}</div>
-              <div class="col-span-8 text-slate-900">${escapeHtml(d.address)}</div>
-            </div>
-            <div class="grid grid-cols-12 py-2 border-b border-slate-100">
-              <div class="col-span-4 font-semibold text-slate-600">${escapeHtml(L.landlordLabel[lang])}</div>
-              <div class="col-span-8 font-semibold text-slate-900">${escapeHtml(d.landlordName)}</div>
-            </div>
-            ${d.landlordPan ? `
-            <div class="grid grid-cols-12 py-2 border-b border-slate-100">
-              <div class="col-span-4 font-semibold text-slate-600">${escapeHtml(L.panLabel[lang])}</div>
-              <div class="col-span-8 font-mono font-semibold text-slate-900">${escapeHtml(d.landlordPan.toUpperCase())}</div>
-            </div>` : ""}
+          <div class="space-y-2.5">
+            <div class="grid grid-cols-12 py-2 border-b border-slate-100"><div class="col-span-4 font-semibold text-slate-600">${escapeHtml(L("Property Address", "வீட்டு முகவரி"))}</div><div class="col-span-8 text-slate-900">${escapeHtml(d.address)}</div></div>
+            <div class="grid grid-cols-12 py-2 border-b border-slate-100"><div class="col-span-4 font-semibold text-slate-600">${escapeHtml(L("Landlord Name", "வீட்டு உரிமையாளர்"))}</div><div class="col-span-8 font-bold text-slate-900">${escapeHtml(d.landlordName)}</div></div>
+            ${d.landlordPan ? `<div class="grid grid-cols-12 py-2 border-b border-slate-100"><div class="col-span-4 font-semibold text-slate-600">Landlord PAN</div><div class="col-span-8 font-mono font-bold text-slate-900">${escapeHtml(d.landlordPan.toUpperCase())}</div></div>` : ""}
           </div>
 
-          <div class="pt-10 flex items-end justify-between gap-4">
-            <div class="w-24 h-24 rounded-lg border-2 border-dashed border-slate-300 flex items-center justify-center text-[10px] text-slate-400 text-center p-2">
-              Revenue Stamp<br/>(If Cash &gt; ₹5,000)
-            </div>
+          <div class="pt-12 flex justify-between items-end">
+            <div class="w-24 h-24 rounded-lg border-2 border-dashed border-slate-300 flex items-center justify-center text-[10px] text-slate-400 text-center p-2">Revenue Stamp<br/>(Cash &gt; ₹5,000)</div>
             <div class="text-center">
               <div class="w-48 border-b border-slate-400 mb-2"></div>
-              <div class="text-xs font-bold text-slate-700">${escapeHtml(L.signature[lang])}</div>
+              <div class="text-xs font-bold text-slate-800">${escapeHtml(L("Landlord Signature", "உரிமையாளர் கையொப்பம்"))}</div>
               <div class="text-xs text-slate-500">${escapeHtml(d.landlordName)}</div>
             </div>
           </div>
@@ -1069,29 +1274,20 @@
       `;
     }
 
-    function renderResumeHtml() {
+    function renderResumeSheet() {
       const d = state.data.resume;
-      const L = DOC_LABELS.resume;
       const lang = state.docLang;
-      const accent = state.theme === "royal"
-        ? "text-red-900 border-red-800"
-        : state.theme === "modern"
-          ? "text-teal-800 border-teal-700"
-          : "text-slate-900 border-slate-300";
-
-      const skills = String(d.skills || "")
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const eduItems = String(d.education || "").split("\n").map((s) => s.trim()).filter(Boolean);
-      const expItems = String(d.experience || "").split("\n").map((s) => s.trim()).filter(Boolean);
+      const L = (en, ta) => lang === "ta" ? ta : lang === "bi" ? `${en} / ${ta}` : en;
+      const skills = String(d.skills || "").split(",").map((s) => s.trim()).filter(Boolean);
+      const exp = String(d.experience || "").split("\n").map((s) => s.trim()).filter(Boolean);
+      const edu = String(d.education || "").split("\n").map((s) => s.trim()).filter(Boolean);
 
       return `
         <div class="relative z-10 space-y-5">
-          <div class="border-b-2 pb-4 ${accent}">
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">${escapeHtml(d.name)}</h2>
-            <p class="text-sm font-semibold text-slate-600 mt-1">${escapeHtml(d.role)}</p>
-            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 mt-2.5">
+          <div class="pb-4 border-b-2" style="border-color: var(--accent)">
+            <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">${escapeHtml(d.name)}</h2>
+            <p class="font-semibold mt-1" style="color: var(--accent)">${escapeHtml(d.role)}</p>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 mt-2">
               ${d.phone ? `<span>${escapeHtml(d.phone)}</span>` : ""}
               ${d.email ? `<span>${escapeHtml(d.email)}</span>` : ""}
               ${d.city ? `<span>${escapeHtml(d.city)}</span>` : ""}
@@ -1099,185 +1295,317 @@
           </div>
 
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider pb-1 border-b mb-2 ${accent}">${escapeHtml(L.summary[lang])}</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(d.summary)}</p>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider pb-1 border-b mb-2" style="color: var(--accent); border-color: var(--accent)">${escapeHtml(L("Summary", "தொழில் சுருக்கம்"))}</h3>
+            <p class="text-slate-700 leading-relaxed">${escapeHtml(d.summary)}</p>
           </div>
 
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider pb-1 border-b mb-2.5 ${accent}">${escapeHtml(L.skills[lang])}</h3>
-            <div class="flex flex-wrap gap-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider pb-1 border-b mb-2.5" style="color: var(--accent); border-color: var(--accent)">${escapeHtml(L("Key Skills", "முக்கிய திறன்கள்"))}</h3>
+            <div class="flex flex-wrap gap-1.5">
               ${skills.map((s) => `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">${escapeHtml(s)}</span>`).join("")}
             </div>
           </div>
 
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider pb-1 border-b mb-2 ${accent}">${escapeHtml(L.experience[lang])}</h3>
-            <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800">
-              ${expItems.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-            </ul>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider pb-1 border-b mb-2" style="color: var(--accent); border-color: var(--accent)">${escapeHtml(L("Experience & Projects", "அனுபவம் & திட்டங்கள்"))}</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-800">${exp.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
           </div>
 
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider pb-1 border-b mb-2 ${accent}">${escapeHtml(L.education[lang])}</h3>
-            <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800">
-              ${eduItems.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-            </ul>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider pb-1 border-b mb-2" style="color: var(--accent); border-color: var(--accent)">${escapeHtml(L("Education", "கல்வித் தகுதி"))}</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-800">${edu.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
           </div>
 
           <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider pb-1 border-b mb-2 ${accent}">${escapeHtml(L.languages[lang])}</h3>
-            <p class="text-sm text-slate-800">${escapeHtml(d.languages)}</p>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider pb-1 border-b mb-2" style="color: var(--accent); border-color: var(--accent)">${escapeHtml(L("Languages", "மொழிகள்"))}</h3>
+            <p class="text-slate-800">${escapeHtml(d.languages)}</p>
           </div>
         </div>
       `;
     }
 
-    function renderPreview() {
-      const sheet = document.getElementById("a4Preview");
-      sheet.className = `a4-sheet theme-${state.theme} rounded-xl p-6 sm:p-10 mx-auto`;
+    function renderInvoiceSheet() {
+      const d = state.data.invoice;
+      const lang = state.docLang;
+      const L = (en, ta) => lang === "ta" ? ta : lang === "bi" ? `${en} / ${ta}` : en;
+      const subtotal = d.items.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.rate) || 0)), 0);
+      const taxPct = Math.max(0, Number(d.taxPercent) || 0);
+      const taxAmt = subtotal * (taxPct / 100);
+      const grandTotal = subtotal + taxAmt;
 
-      let bodyHtml = "";
-      if (state.docType === "biodata") bodyHtml = renderBiodataHtml();
-      else if (state.docType === "rent") bodyHtml = renderRentHtml();
-      else bodyHtml = renderResumeHtml();
+      return `
+        <div class="relative z-10 space-y-6">
+          <div class="flex justify-between items-start pb-4 border-b-2" style="border-color: var(--accent)">
+            <div>
+              <h2 class="text-xl font-extrabold" style="color: var(--accent)">${escapeHtml(d.shopName)}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(d.shopContact)}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-extrabold tracking-wide text-slate-900">${escapeHtml(L("INVOICE", "பில் / இன்வாய்ஸ்"))}</div>
+              <div class="text-xs text-slate-600 mt-0.5">#${escapeHtml(d.invoiceNo)} • ${escapeHtml(d.date)}</div>
+            </div>
+          </div>
 
-      const isPremiumLocked = state.theme !== "classic" && !state.isPro;
-      const watermarkHtml = !state.isPro
-        ? `<div class="watermark-banner">Created free with ${escapeHtml(APP_CONFIG.brandName)} • Upgrade to Pro (₹${APP_CONFIG.proPriceINR}) to remove</div>`
-        : "";
-      const proOverlay = isPremiumLocked
-        ? `<div class="premium-overlay-badge">PRO PREVIEW • ₹${APP_CONFIG.proPriceINR}</div>`
-        : "";
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex justify-between items-center">
+            <div>
+              <div class="text-[11px] font-bold uppercase text-slate-500">${escapeHtml(L("Bill To", "வாடிக்கையாளர்"))}</div>
+              <div class="font-bold text-slate-900 text-base">${escapeHtml(d.customerName)}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] font-bold uppercase text-slate-500">${escapeHtml(L("Amount Due", "மொத்த தொகை"))}</div>
+              <div class="text-xl font-extrabold" style="color: var(--accent)">${formatINR(grandTotal)}</div>
+            </div>
+          </div>
 
-      sheet.innerHTML = proOverlay + bodyHtml + watermarkHtml;
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-slate-200 text-xs uppercase text-slate-500">
+                <th class="py-2">${escapeHtml(L("Description", "விவரம்"))}</th>
+                <th class="py-2 text-right w-16">${escapeHtml(L("Qty", "எண்"))}</th>
+                <th class="py-2 text-right w-24">${escapeHtml(L("Rate", "விலை"))}</th>
+                <th class="py-2 text-right w-28">${escapeHtml(L("Total", "மொத்தம்"))}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${d.items.map((it) => {
+                const line = (Number(it.qty) || 0) * (Number(it.rate) || 0);
+                return `<tr>
+                  <td class="py-2.5 font-medium text-slate-900">${escapeHtml(it.desc)}</td>
+                  <td class="py-2.5 text-right text-slate-600">${Number(it.qty) || 0}</td>
+                  <td class="py-2.5 text-right text-slate-600">${formatINR(it.rate)}</td>
+                  <td class="py-2.5 text-right font-semibold text-slate-900">${formatINR(line)}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+
+          <div class="flex justify-end">
+            <div class="w-64 space-y-1.5 text-sm">
+              <div class="flex justify-between text-slate-600"><span>Subtotal</span><span>${formatINR(subtotal)}</span></div>
+              ${taxPct > 0 ? `<div class="flex justify-between text-slate-600"><span>GST (${taxPct}%)</span><span>${formatINR(taxAmt)}</span></div>` : ""}
+              <div class="flex justify-between font-extrabold text-base pt-2 border-t border-slate-300 text-slate-900">
+                <span>${escapeHtml(L("Grand Total", "மொத்த தொகை"))}</span>
+                <span style="color: var(--accent)">${formatINR(grandTotal)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-600 pt-2"><strong>In Words:</strong> ${escapeHtml(numberToIndianWords(grandTotal))}</div>
+          ${d.upiNote ? `<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700"><strong>UPI Payment ID:</strong> <span class="font-mono font-bold">${escapeHtml(d.upiNote)}</span></div>` : ""}
+        </div>
+      `;
     }
 
-    function openUpiModal() {
-      const modal = document.getElementById("upiModal");
-      document.getElementById("upiIdDisplay").textContent = APP_CONFIG.upiId;
-      const msg = encodeURIComponent(`Hi! I paid ₹${APP_CONFIG.proPriceINR} via UPI for ${APP_CONFIG.brandName} Pro PDF unlock.`);
-      document.getElementById("whatsappPayLink").href = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${msg}`;
+    function renderPreview() {
+      const sheet = document.getElementById("a4Sheet");
+      sheet.className = `a4-sheet tpl-${state.template} font-size-${state.fontSize} rounded-md p-8 sm:p-11`;
+      sheet.style.transform = `scale(${state.zoom})`;
+
+      let content = "";
+      if (state.docType === "leave") content = renderLeaveSheet();
+      else if (state.docType === "biodata") content = renderBiodataSheet();
+      else if (state.docType === "rent") content = renderRentSheet();
+      else if (state.docType === "resume") content = renderResumeSheet();
+      else content = renderInvoiceSheet();
+
+      const isLocked = PRO_TEMPLATES.includes(state.template) && !state.isPro;
+      const proOverlay = isLocked
+        ? `<div class="pro-lock-watermark"><span>PRO TEMPLATE • ₹${APP_CONFIG.proPrice}</span></div>`
+        : "";
+      const footer = !state.isPro
+        ? `<div class="watermark-footer">Created with ${escapeHtml(APP_CONFIG.brand)}</div>`
+        : "";
+
+      sheet.innerHTML = proOverlay + content + footer;
+    }
+
+    function openProModal() {
+      document.getElementById("modalUpiId").textContent = APP_CONFIG.upiId;
+      const upiUri = `upi://pay?pa=${encodeURIComponent(APP_CONFIG.upiId)}&pn=${encodeURIComponent(APP_CONFIG.brand)}&am=${APP_CONFIG.proPrice}&cu=INR&tn=${encodeURIComponent("DocuTamil Pro Unlock")}`;
+      document.getElementById("upiDeepLink").href = upiUri;
+      const waMsg = encodeURIComponent(`Hi, I completed the ₹${APP_CONFIG.proPrice} UPI payment for ${APP_CONFIG.brand} Pro. Please send my Unlock Key.`);
+      document.getElementById("waConfirmLink").href = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${waMsg}`;
+      const modal = document.getElementById("proModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
 
-    function closeUpiModal() {
-      const modal = document.getElementById("upiModal");
+    function closeProModal() {
+      const modal = document.getElementById("proModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
 
-    function copyTextToClipboard(text, successMsg) {
+    function renderDraftsModal() {
+      const list = getDrafts();
+      const box = document.getElementById("draftsList");
+      if (!list.length) {
+        box.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No saved drafts yet. Click "Save Draft" to store your current document.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((dr) => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-gray-200 bg-slate-50">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(dr.title)}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(dr.docType.toUpperCase())} • ${escapeHtml(dr.savedAt)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-load-draft="${dr.id}" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-semibold">Open</button>
+            <button type="button" data-del-draft="${dr.id}" class="p-1 rounded-lg text-slate-400 hover:text-red-600" aria-label="Delete draft">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join("");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function copyText(text, msg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
       } else {
-        fallbackCopy(text, successMsg);
+        fallbackCopy(text, msg);
       }
     }
 
-    function fallbackCopy(text, successMsg) {
+    function fallbackCopy(text, msg) {
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.style.position = "fixed";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(successMsg);
-      } catch (e) {
-        showToast("Copy unavailable");
-      }
+      try { document.execCommand("copy"); showToast(msg); } catch (e) {}
       document.body.removeChild(ta);
     }
 
-    function buildWhatsappSummary() {
-      if (state.docType === "biodata") {
-        const d = state.data.biodata;
-        return `MARRIAGE BIO-DATA\nName: ${d.name}\nDOB: ${d.dob}\nHeight: ${d.height}\nRasi/Star: ${d.rasi}\nEducation: ${d.education}\nJob: ${d.job}\nNative: ${d.nativePlace}\nFather: ${d.father}\nMother: ${d.mother}\nContact: ${d.phone}`;
-      }
-      if (state.docType === "rent") {
-        const d = state.data.rent;
-        const total = (Number(d.monthlyRent) || 0) * (Number(d.months) || 1);
-        return `RENT RECEIPT (${d.receiptNo})\nTenant: ${d.tenantName}\nTotal: ${formatINR(total)} (${d.period})\nLandlord: ${d.landlordName}\nMode: ${d.paymentMode}`;
-      }
-      const d = state.data.resume;
-      return `RESUME — ${d.name}\n${d.role}\nPhone: ${d.phone} | Email: ${d.email}\nSkills: ${d.skills}`;
+    function getPlainTextSummary() {
+      const sheet = document.getElementById("a4Sheet");
+      return sheet ? sheet.innerText.trim() : "";
     }
 
-    function setMobileView(view) {
+    function setMobilePane(view) {
       state.mobileView = view;
-      const editor = document.getElementById("editorPanel");
-      const preview = document.getElementById("previewWrapper");
-      const editBtn = document.getElementById("mobileEditBtn");
-      const prevBtn = document.getElementById("mobilePreviewBtn");
-
+      const ed = document.getElementById("editorPane");
+      const pr = document.getElementById("previewPane");
+      const eb = document.getElementById("mobEditBtn");
+      const pb = document.getElementById("mobPreviewBtn");
       if (view === "edit") {
-        editor.classList.remove("hidden");
-        preview.classList.add("hidden");
-        preview.classList.add("lg:block");
-        editBtn.className = "flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm";
-        prevBtn.className = "flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600";
+        ed.classList.remove("hidden");
+        pr.classList.add("hidden");
+        pr.classList.add("lg:flex");
+        eb.className = "flex-1 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm";
+        pb.className = "flex-1 py-1.5 text-xs font-semibold rounded-md text-slate-600";
       } else {
-        editor.classList.add("hidden");
-        editor.classList.add("lg:block");
-        preview.classList.remove("hidden");
-        prevBtn.className = "flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm";
-        editBtn.className = "flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600";
+        ed.classList.add("hidden");
+        ed.classList.add("lg:flex");
+        pr.classList.remove("hidden");
+        pr.classList.add("flex");
+        pb.className = "flex-1 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm";
+        eb.className = "flex-1 py-1.5 text-xs font-semibold rounded-md text-slate-600";
       }
     }
 
     function bindEvents() {
-      // UI Language
-      document.getElementById("langBtnEn").addEventListener("click", () => {
-        state.uiLang = "en";
+      document.getElementById("uiLangEn").addEventListener("click", () => { state.uiLang = "en"; saveState(); applyUiStrings(); });
+      document.getElementById("uiLangTa").addEventListener("click", () => { state.uiLang = "ta"; saveState(); applyUiStrings(); });
+
+      document.querySelectorAll(".doc-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.docType = b.getAttribute("data-doc");
+          saveState();
+          syncControls();
+          renderPreview();
+        });
+      });
+
+      document.querySelectorAll(".doclang-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.docLang = b.getAttribute("data-doclang");
+          if (state.docType === "leave") applyLeavePreset(state.data.leave.preset);
+          else { saveState(); syncControls(); renderPreview(); }
+        });
+      });
+
+      document.querySelectorAll(".tpl-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.template = b.getAttribute("data-tpl");
+          saveState();
+          syncControls();
+          renderPreview();
+        });
+      });
+
+      document.querySelectorAll(".color-dot").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.accent = b.getAttribute("data-color");
+          saveState();
+          syncControls();
+          renderPreview();
+        });
+      });
+
+      document.querySelectorAll(".fsize-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.fontSize = b.getAttribute("data-fsize");
+          saveState();
+          syncControls();
+          renderPreview();
+        });
+      });
+
+      document.querySelectorAll(".zoom-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.zoom = Number(b.getAttribute("data-zoom")) || 1;
+          syncControls();
+          renderPreview();
+        });
+      });
+
+      document.getElementById("leavePresetSelect").addEventListener("change", (e) => applyLeavePreset(e.target.value));
+      document.getElementById("leaveContextSelect").addEventListener("change", (e) => {
+        state.data.leave.context = e.target.value;
         saveState();
-        applyUiLanguage();
+        renderPreview();
       });
-      document.getElementById("langBtnTa").addEventListener("click", () => {
-        state.uiLang = "ta";
+
+      document.querySelectorAll("[data-field]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const [sec, key] = el.getAttribute("data-field").split(".");
+          state.data[sec][key] = el.value;
+          saveState();
+          renderPreview();
+        });
+      });
+
+      // Invoice dynamic items delegation
+      document.getElementById("addInvoiceItemBtn").addEventListener("click", () => {
+        state.data.invoice.items.push({ desc: "Service / Item", qty: 1, rate: 500 });
         saveState();
-        applyUiLanguage();
+        renderInvoiceItemsEditor();
+        renderPreview();
       });
 
-      // Document Tabs
-      document.querySelectorAll(".doc-tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.docType = btn.getAttribute("data-doc");
+      document.getElementById("invoiceItemsContainer").addEventListener("input", (e) => {
+        const idx = e.target.getAttribute("data-inv-idx");
+        const key = e.target.getAttribute("data-inv-key");
+        if (idx !== null && key) {
+          state.data.invoice.items[Number(idx)][key] = key === "desc" ? e.target.value : Number(e.target.value);
           saveState();
-          updateTabsAndControls();
           renderPreview();
-        });
+        }
       });
 
-      // Output Document Language
-      document.querySelectorAll(".doclang-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.docLang = btn.getAttribute("data-doclang");
+      document.getElementById("invoiceItemsContainer").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-inv-del]");
+        if (!btn) return;
+        const idx = Number(btn.getAttribute("data-inv-del"));
+        if (state.data.invoice.items.length > 1) {
+          state.data.invoice.items.splice(idx, 1);
           saveState();
-          updateTabsAndControls();
+          renderInvoiceItemsEditor();
           renderPreview();
-        });
-      });
-
-      // Theme Picker
-      document.querySelectorAll(".theme-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.theme = btn.getAttribute("data-theme");
-          saveState();
-          updateTabsAndControls();
-          renderPreview();
-        });
-      });
-
-      // Live Form Binding
-      document.querySelectorAll("[data-field]").forEach((input) => {
-        input.addEventListener("input", () => {
-          const [section, field] = input.getAttribute("data-field").split(".");
-          state.data[section][field] = input.value;
-          saveState();
-          renderPreview();
-        });
+        }
       });
 
       // Photo Upload
@@ -1288,9 +1616,9 @@
         reader.onload = () => {
           state.data.biodata.photo = String(reader.result || "");
           saveState();
-          populateFormsFromState();
+          populateForms();
           renderPreview();
-          showToast(state.uiLang === "ta" ? "புகைப்படம் சேர்க்கப்பட்டது" : "Photo added to Bio-Data");
+          showToast("Photo added");
         };
         reader.readAsDataURL(file);
       });
@@ -1299,83 +1627,127 @@
         state.data.biodata.photo = "";
         document.getElementById("biodataPhotoInput").value = "";
         saveState();
-        populateFormsFromState();
+        populateForms();
         renderPreview();
       });
 
-      // Reset Sample
-      document.getElementById("resetSampleBtn").addEventListener("click", () => {
+      // Save & Reset Drafts
+      document.getElementById("saveDraftBtn").addEventListener("click", () => {
+        const list = getDrafts();
+        const titleMap = {
+          leave: state.data.leave.subject || "Leave Letter",
+          biodata: state.data.biodata.name || "Marriage Bio-Data",
+          rent: `${state.data.rent.tenantName} (${state.data.rent.receiptNo})`,
+          resume: state.data.resume.name || "Resume",
+          invoice: `${state.data.invoice.customerName} (${state.data.invoice.invoiceNo})`
+        };
+        list.unshift({
+          id: String(Date.now()),
+          docType: state.docType,
+          title: titleMap[state.docType],
+          savedAt: new Date().toLocaleDateString("en-IN"),
+          payload: JSON.parse(JSON.stringify(state.data[state.docType]))
+        });
+        saveDrafts(list.slice(0, 15));
+        showToast("Draft saved to this device");
+      });
+
+      document.getElementById("resetDocBtn").addEventListener("click", () => {
         state.data[state.docType] = JSON.parse(JSON.stringify(DEFAULT_DATA[state.docType]));
         saveState();
-        populateFormsFromState();
+        populateForms();
         renderPreview();
-        showToast(state.uiLang === "ta" ? "மாதிரி விவரங்கள் மீட்டமைக்கப்பட்டன" : "Sample details restored");
+        showToast("Document reset");
       });
 
-      // Download PDF
-      document.getElementById("downloadPdfBtn").addEventListener("click", () => {
-        const isPremiumLocked = state.theme !== "classic" && !state.isPro;
-        if (isPremiumLocked) {
-          openUpiModal();
+      document.getElementById("openDraftsBtn").addEventListener("click", () => {
+        renderDraftsModal();
+        const m = document.getElementById("draftsModal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      });
+      document.getElementById("closeDraftsModal").addEventListener("click", () => {
+        const m = document.getElementById("draftsModal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+
+      document.getElementById("draftsList").addEventListener("click", (e) => {
+        const loadBtn = e.target.closest("[data-load-draft]");
+        const delBtn = e.target.closest("[data-del-draft]");
+        const list = getDrafts();
+        if (loadBtn) {
+          const item = list.find((x) => x.id === loadBtn.getAttribute("data-load-draft"));
+          if (item) {
+            state.docType = item.docType;
+            state.data[item.docType] = item.payload;
+            saveState();
+            populateForms();
+            syncControls();
+            renderPreview();
+            document.getElementById("draftsModal").classList.add("hidden");
+            document.getElementById("draftsModal").classList.remove("flex");
+            showToast("Draft loaded");
+          }
+        } else if (delBtn) {
+          const updated = list.filter((x) => x.id !== delBtn.getAttribute("data-del-draft"));
+          saveDrafts(updated);
+          renderDraftsModal();
+        }
+      });
+
+      // Export & Copy
+      document.getElementById("exportPdfBtn").addEventListener("click", () => {
+        if (PRO_TEMPLATES.includes(state.template) && !state.isPro) {
+          openProModal();
           return;
         }
         window.print();
       });
 
-      // Copy WhatsApp Text
-      document.getElementById("copyTextBtn").addEventListener("click", () => {
-        copyTextToClipboard(
-          buildWhatsappSummary(),
-          state.uiLang === "ta" ? "வாட்ஸ்அப் உரை நகலெடுக்கப்பட்டது!" : "Copied summary for WhatsApp!"
-        );
+      document.getElementById("copySummaryBtn").addEventListener("click", () => {
+        copyText(getPlainTextSummary(), "Document text copied!");
       });
 
-      // Modal Controls
+      // Pro Modal
       document.getElementById("headerProBtn").addEventListener("click", () => {
-        if (state.isPro) {
-          showToast(state.uiLang === "ta" ? "Pro ஏற்கனவே திறக்கப்பட்டுள்ளது!" : "Pro is already unlocked!");
-        } else {
-          openUpiModal();
-        }
+        if (state.isPro) showToast("DocuTamil Pro is active on this device");
+        else openProModal();
       });
-      document.getElementById("closeModalBtn").addEventListener("click", closeUpiModal);
-      document.getElementById("upiModal").addEventListener("click", (e) => {
-        if (e.target.id === "upiModal") closeUpiModal();
+      document.getElementById("closeProModal").addEventListener("click", closeProModal);
+      document.getElementById("proModal").addEventListener("click", (e) => {
+        if (e.target.id === "proModal") closeProModal();
       });
-
-      document.getElementById("copyUpiBtn").addEventListener("click", () => {
-        copyTextToClipboard(APP_CONFIG.upiId, `Copied UPI ID: ${APP_CONFIG.upiId}`);
+      document.getElementById("copyUpiIdBtn").addEventListener("click", () => {
+        copyText(APP_CONFIG.upiId, `Copied UPI ID: ${APP_CONFIG.upiId}`);
       });
-
-      document.getElementById("applyCodeBtn").addEventListener("click", () => {
-        const code = document.getElementById("unlockCodeInput").value.trim().toUpperCase();
-        if (APP_CONFIG.validUnlockCodes.includes(code)) {
+      document.getElementById("activateProBtn").addEventListener("click", () => {
+        const key = document.getElementById("proKeyInput").value.trim().toUpperCase();
+        if (APP_CONFIG.unlockKeys.includes(key)) {
           state.isPro = true;
           saveState();
-          closeUpiModal();
-          updateProUi();
+          closeProModal();
+          syncProUi();
           renderPreview();
-          showToast(state.uiLang === "ta" ? "Pro திறக்கப்பட்டது! வாட்டர்மார்க் நீக்கப்பட்டது." : "Pro Unlocked! Watermark removed.");
+          showToast("DocuTamil Pro activated! All templates unlocked.");
         } else {
-          showToast(state.uiLang === "ta" ? "தவறான குறியீடு (PRO29 முயற்சிக்கவும்)" : "Invalid code (Try PRO29 to test)");
+          showToast("Invalid unlock key. Please check and try again.");
         }
       });
 
-      // Mobile View Toggle
-      document.getElementById("mobileEditBtn").addEventListener("click", () => setMobileView("edit"));
-      document.getElementById("mobilePreviewBtn").addEventListener("click", () => setMobileView("preview"));
+      document.getElementById("mobEditBtn").addEventListener("click", () => setMobilePane("edit"));
+      document.getElementById("mobPreviewBtn").addEventListener("click", () => setMobilePane("preview"));
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
-      populateFormsFromState();
-      applyUiLanguage();
-      updateTabsAndControls();
+      populateForms();
+      applyUiStrings();
+      syncControls();
       renderPreview();
       bindEvents();
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      document.getElementById("draftsCountBadge").textContent = String(getDrafts().length);
+      if (window.lucide) window.lucide.createIcons();
     });
   </script>
 </body>
