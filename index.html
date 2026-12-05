@@ -10,9 +10,10 @@
   <title>DocuTamil — Tamil &amp; English Instant PDF Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, sans-serif;
@@ -191,12 +192,35 @@
     .tpl-dark-luxe { border: 2px solid #1e293b; border-top: 14px solid #0f172a; }
     .tpl-pastel-soft { background: linear-gradient(180deg, #fff7f9 0%, #ffffff 100%); border: 6px solid #fbcfe8; }
     .tpl-compact-corp { border: 2px solid #334155; }
+    /* FLAGSHIP ₹29: Real Ruled A4 Paper + Left Red Margin + Blue Ballpoint Pen Handwriting! */
     .tpl-human-pro {
-      background: #fffefb !important;
-      border: 1px solid #e7e5e4;
-      color: #1c1917;
-      font-family: Georgia, 'Times New Roman', 'Noto Sans Tamil', serif !important;
-      line-height: 1.78;
+      background-color: #fffef9 !important;
+      background-image:
+        linear-gradient(90deg, transparent 54px, rgba(239, 68, 68, 0.34) 54px, rgba(239, 68, 68, 0.34) 55.5px, transparent 55.5px),
+        linear-gradient(90deg, transparent 59px, rgba(239, 68, 68, 0.16) 59px, rgba(239, 68, 68, 0.16) 60px, transparent 60px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(59, 130, 246, 0.17) 31px, rgba(59, 130, 246, 0.17) 32px) !important;
+      background-position: 0 0, 0 0, 0 58px !important;
+      border: 1px solid #d6d3d1;
+      color: #1e3a8a !important;
+      font-family: 'Kalam', 'Noto Sans Tamil', cursive, serif !important;
+      line-height: 32px !important;
+      padding-left: 74px !important;
+      padding-right: 36px !important;
+      padding-top: 56px !important;
+    }
+    .tpl-human-pro * {
+      font-family: 'Kalam', 'Noto Sans Tamil', cursive, serif !important;
+      color: #1e3a8a !important;
+    }
+    .tpl-human-pro .human-ink-muted {
+      color: #1d4ed8 !important;
+      opacity: 0.85;
+    }
+    .tpl-human-pro .human-underline {
+      text-decoration: underline;
+      text-decoration-style: wavy;
+      text-decoration-color: rgba(30, 58, 138, 0.45);
+      text-underline-offset: 4px;
     }
 
     /* User Customizer Classes */
@@ -279,6 +303,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       @page { size: A4; margin: 9mm; }
       body, body.dark-ui { background: #ffffff !important; color: #0f172a !important; margin: 0 !important; padding: 0 !important; }
       .no-print { display: none !important; }
@@ -475,7 +500,7 @@
 
       <!-- Sidebar Quick Workspace Utilities -->
       <div class="glass-card rounded-2xl p-2.5 space-y-1">
-        <div class="px-2.5 pt-1 pb-1 text-[10.5px] font-extrabold uppercase tracking-wider opacity-55">My Workspace</div>
+        <div class="px-2.5 pt-1 pb-1 text-[10.5px] font-extrabold uppercase tracking-wider opacity-55" data-i18n="myWorkspace">My Workspace</div>
         <button id="sideProfileBtn" type="button" class="ios-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold hover:bg-black/5">
           <span class="inline-flex items-center gap-2"><i data-lucide="user-check" class="w-3.5 h-3.5 text-teal-600"></i> <span data-i18n="profileBtn">My Profile</span></span>
           <span class="text-[10px] font-bold text-teal-600">1-Tap</span>
@@ -523,9 +548,9 @@
         <div class="p-2.5 rounded-xl bg-teal-500/10 border border-teal-500/20 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold text-teal-800 inline-flex items-center gap-1">
-              <i data-lucide="languages" class="w-3.5 h-3.5"></i> Translate Current Document
+              <i data-lucide="languages" class="w-3.5 h-3.5"></i> <span data-i18n="translateDocHeading">Translate Current Document</span>
             </span>
-            <span class="text-[10px] font-semibold opacity-65">All 10 Tools</span>
+            <span class="text-[10px] font-semibold opacity-65" data-i18n="allToolsTag">All 10 Tools</span>
           </div>
           <div class="grid grid-cols-2 gap-1.5">
             <button id="globalTaToEnBtn" type="button" class="ios-btn py-1.5 px-2 rounded-lg bg-white text-slate-900 text-[11px] font-bold shadow-sm hover:bg-slate-50">தமிழ் → English</button>
@@ -537,7 +562,7 @@
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <span class="field-label !mb-0" data-i18n="templatesLabel">Structure &amp; Layout (17 Styles)</span>
-            <span class="text-[10px] font-semibold opacity-60">Scroll for more ↓</span>
+            <span class="text-[10px] font-semibold opacity-60" data-i18n="scrollMore">Scroll for more ↓</span>
           </div>
           <div id="templatesGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-48 overflow-y-auto pr-1"></div>
         </div>
@@ -889,9 +914,9 @@
       </div>
 
       <!-- Sticky Opaque Action Dock (PDF + WhatsApp + 1-Tap Email + Copy) -->
-      <div class="sticky-dock rounded-2xl p-3 space-y-2 sticky bottom-3 z-20 border border-white/85 shadow-xl">
+      <div class="glass-card rounded-2xl p-3.5 space-y-2 border border-white/85 shadow-md">
         <div class="flex gap-1.5">
-          <button id="exportPdfBtn" type="button" class="ios-btn flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 to-teal-600 hover:from-teal-800 hover:to-teal-700 text-white font-bold text-xs sm:text-sm shadow-md">
+          <button id="exportPdfBtn" type="button" class="ios-btn flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 to-teal-600 hover:from-teal-800 hover:to-teal-700 text-white font-bold text-xs whitespace-nowrap shadow-md">
             <i data-lucide="download" class="w-4 h-4"></i>
             <span id="exportPdfText">Download Free PDF</span>
           </button>
@@ -905,7 +930,7 @@
             <i data-lucide="copy" class="w-4 h-4"></i>
           </button>
         </div>
-        <p class="text-[10.5px] opacity-65 text-center" data-i18n="printHint">Select "Save as PDF" in Print dialog for sharp Tamil &amp; English output.</p>
+        <p class="text-[10.5px] opacity-65 text-center" data-i18n="printHint">Downloads a crisp A4 Tamil &amp; English PDF directly to your device.</p>
       </div>
     </aside>
 
@@ -932,7 +957,7 @@
   </div>
 
   <!-- Digital Signature Modal -->
-  <div id="sigModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 backdrop-blur-md p-4">
+  <div id="sigModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 backdrop-blur-md p-4 overflow-y-auto" style="position:fixed;inset:0;">
     <div class="modal-pop glass-card !bg-white/95 text-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button id="closeSigModal" type="button" class="ios-btn absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:bg-slate-100" aria-label="Close">
         <i data-lucide="x" class="w-5 h-5"></i>
@@ -950,7 +975,7 @@
   </div>
 
   <!-- My Profile Modal -->
-  <div id="profileModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 backdrop-blur-md p-4">
+  <div id="profileModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 backdrop-blur-md p-4 overflow-y-auto" style="position:fixed;inset:0;">
     <div class="modal-pop glass-card !bg-white/95 text-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button id="closeProfileModal" type="button" class="ios-btn absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:bg-slate-100" aria-label="Close">
         <i data-lucide="x" class="w-5 h-5"></i>
@@ -974,7 +999,7 @@
   </div>
 
   <!-- Pro UPI Modal (₹19 One-Time) -->
-  <div id="proModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 backdrop-blur-md p-4">
+  <div id="proModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 backdrop-blur-md p-4 overflow-y-auto" style="position:fixed;inset:0;">
     <div class="modal-pop glass-card !bg-white/95 text-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button id="closeProModal" type="button" class="ios-btn absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:bg-slate-100" aria-label="Close">
         <i data-lucide="x" class="w-5 h-5"></i>
@@ -986,10 +1011,20 @@
         </div>
         <div>
           <h3 class="text-base font-extrabold text-slate-900">Unlock DocuTamil Pro</h3>
-          <p id="proModalSubText" class="text-xs text-slate-500">One-time ₹19 UPI • All 6 Layouts • Watermark-Free PDFs</p>
+          <p id="proModalSubText" class="text-xs text-slate-500">₹19 for 15 Pro Layouts • ₹29 for Human Written + All 17 Layouts</p>
         </div>
       </div>
 
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <button id="selectPlan19Btn" type="button" class="ios-btn p-2.5 rounded-xl border-2 border-slate-900 bg-slate-50 text-left">
+          <div class="text-xs font-extrabold text-slate-900">Pro — ₹19</div>
+          <div class="text-[10.5px] text-slate-500">15 Pro Layouts</div>
+        </button>
+        <button id="selectPlan29Btn" type="button" class="ios-btn p-2.5 rounded-xl border border-amber-300 bg-amber-50/70 text-left">
+          <div class="text-xs font-extrabold text-rose-700">★ Human Pro — ₹29</div>
+          <div class="text-[10.5px] text-slate-600">Human Written + All 17</div>
+        </button>
+      </div>
       <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3 mb-4">
         <div class="flex items-center justify-between text-xs">
           <span class="font-semibold text-slate-600">UPI ID</span>
@@ -1024,7 +1059,7 @@
   </div>
 
   <!-- Saved Drafts Modal -->
-  <div id="draftsModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 backdrop-blur-md p-4">
+  <div id="draftsModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 backdrop-blur-md p-4 overflow-y-auto" style="position:fixed;inset:0;">
     <div class="modal-pop glass-card !bg-white/95 text-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button id="closeDraftsModal" type="button" class="ios-btn absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:bg-slate-100" aria-label="Close">
         <i data-lucide="x" class="w-5 h-5"></i>
@@ -1060,7 +1095,7 @@
     const PROFILE_KEY = "docutamil_profile_v5";
     const TEMPLATE_CATALOG = [
       { id: "traditional", name: "Traditional", sub: "Basic Starter", tier: "free", price: 0 },
-      { id: "human-pro", name: "Human Written", sub: "100% Real Paper", tier: "human", price: 29 },
+      { id: "human-pro", name: "Human Written", sub: "Blue Pen + Ruled Paper", tier: "human", price: 29 },
       { id: "block", name: "Modern Block", sub: "Left Accent Bar", tier: "pro", price: 19 },
       { id: "clean-card", name: "Clean Card", sub: "Framed Paper", tier: "pro", price: 19 },
       { id: "minimal-line", name: "Minimal Rule", sub: "Editorial Lines", tier: "pro", price: 19 },
@@ -1351,7 +1386,7 @@
         fromRole: "Associate Engineer (EMP-402)",
         orgName: "Apex Tech Solutions",
         city: "Chennai",
-        leaveDates: "04 Dec & 05 Dec 2026 (2 Days)",
+        leaveDates: "04 Dec & 05 Dec 2026, 2 Days",
         phone: "+91 98400 11223",
         subject: LEAVE_LIBRARY.fever.en.subject,
         body: LEAVE_LIBRARY.fever.en.natural,
@@ -1491,6 +1526,11 @@
       en: {
         headerTagline: "Instant Tamil & English PDF Maker",
         sidebarTools: "Documents (10)",
+        myWorkspace: "My Workspace",
+        translateDocHeading: "Translate Current Document",
+        allToolsTag: "All 10 Tools",
+        scrollMore: "Scroll for more ↓",
+        searchPlaceholder: "Search tools...",
         profileBtn: "My Profile",
         draftsBtn: "Saved Drafts",
         tabLeave: "Leave & Letters",
@@ -1513,7 +1553,7 @@
         templatesLabel: "Structure & Layout (17 Styles)",
         sigTitle: "Digital Signature",
         drawSignBtn: "Draw Sign",
-        printHint: 'Select "Save as PDF" in Print dialog for sharp Tamil & English output.',
+        printHint: "Downloads a crisp A4 Tamil & English PDF directly to your device.",
         liveA4: "Live A4 Preview",
         lvPresetLabel: "Letter Purpose",
         lvToneLabel: "Writing Style (Human Tone)",
@@ -1531,6 +1571,11 @@
       ta: {
         headerTagline: "உடனடி தமிழ் & ஆங்கில PDF ஸ்டுடியோ",
         sidebarTools: "ஆவணங்கள் (10)",
+        myWorkspace: "என் பகுதி",
+        translateDocHeading: "ஆவணத்தை மொழிபெயர்க்கவும்",
+        allToolsTag: "10 கருவிகளுக்கும்",
+        scrollMore: "கீழே பார்க்கவும் ↓",
+        searchPlaceholder: "கருவிகளைத் தேடு...",
         profileBtn: "என் விவரம்",
         draftsBtn: "சேமித்தவை",
         tabLeave: "விடுப்பு & கடிதங்கள்",
@@ -1553,7 +1598,7 @@
         templatesLabel: "கடித அமைப்பு & வடிவமைப்பு (17 வகைகள்)",
         sigTitle: "டிஜிட்டல் கையொப்பம்",
         drawSignBtn: "கையொப்பமிடு",
-        printHint: 'Print திரையில் "Save as PDF" என்பதைத் தேர்வு செய்யவும்.',
+        printHint: "நேரடியாக A4 PDF உங்கள் சாதனத்தில் பதிவிறக்கப்படும்.",
         liveA4: "நேரடி A4 முன்னோட்டம்",
         lvPresetLabel: "கடித நோக்கம்",
         lvToneLabel: "எழுத்து நடை (இயல்பான / அலுவல் / சுருக்கம்)",
@@ -1763,6 +1808,9 @@
     function applyUiStrings() {
       const dict = UI_I18N[state.uiLang] || UI_I18N.en;
       document.getElementById("headerTagline").textContent = dict.headerTagline;
+      const searchEl = document.getElementById("toolSearchInput");
+      if (searchEl && dict.searchPlaceholder) searchEl.placeholder = dict.searchPlaceholder;
+      updateWordCounter();
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
         if (dict[k]) el.textContent = dict[k];
@@ -1933,7 +1981,9 @@
     function updateWordCounter() {
       const words = String(state.data.leave.body || "").trim().split(/\s+/).filter(Boolean).length;
       document.getElementById("wordCountBadge").textContent = `${words} words`;
-      document.getElementById("pageFitPill").textContent = words > 220 ? "• Long — check fit" : "• Fits 1 A4 page";
+      document.getElementById("pageFitPill").textContent = state.uiLang === "ta"
+        ? (words > 220 ? "• நீளமானது" : "• 1 A4 பக்கத்தில் பொருந்தும்")
+        : (words > 220 ? "• Long — check fit" : "• Fits 1 A4 page");
     }
 
     function renderInvoiceItemsEditor() {
@@ -2070,18 +2120,18 @@
         `;
       }
 
-      // FLAGSHIP ₹29: 100% AUTHENTIC HUMAN-WRITTEN PAPER LETTER (Zero AI boxes or banners!)
+      // FLAGSHIP ₹29: AUTHENTIC BLUE BALLPOINT PEN HANDWRITING ON RULED A4 PAPER!
       if (state.template === "human-pro") {
         return `
-          <div class="relative z-10 space-y-5 text-stone-900" style="font-family: Georgia, 'Times New Roman', 'Noto Sans Tamil', serif;">
-            <div class="text-right text-[13px] text-stone-700 leading-snug">
-              <div>${escapeHtml(d.city)}</div>
-              <div>${escapeHtml(d.date)}</div>
+          <div class="relative z-10 text-[16.5px]" style="line-height: 32px;">
+            <div class="text-right text-[15px] leading-[32px] mb-2">
+              <div>${escapeHtml(d.city)},</div>
+              <div>${escapeHtml(d.date)}.</div>
             </div>
 
-            <div class="space-y-0.5 text-[14px] leading-relaxed">
+            <div class="mb-4">
               <div class="font-bold">${escapeHtml(fromLbl)}</div>
-              <div class="pl-5">
+              <div class="pl-6">
                 <div>${escapeHtml(d.fromName)},</div>
                 <div>${escapeHtml(d.fromRole)},</div>
                 <div>${escapeHtml(d.orgName)},</div>
@@ -2089,34 +2139,35 @@
               </div>
             </div>
 
-            <div class="space-y-0.5 text-[14px] leading-relaxed">
+            <div class="mb-4">
               <div class="font-bold">${escapeHtml(toLbl)}</div>
-              <div class="pl-5">
+              <div class="pl-6">
                 <div>${escapeHtml(toTitle)},</div>
                 <div>${escapeHtml(d.orgName)},</div>
                 <div>${escapeHtml(d.city)}.</div>
               </div>
             </div>
 
-            <div class="pt-2 text-[14px]">
-              <p class="mb-3">${escapeHtml(salutation)}</p>
-              <p class="pl-5 mb-3">
-                <span class="underline font-bold">${escapeHtml(subLbl)}</span>
-                <span class="ml-1">${escapeHtml(d.subject)}${d.leaveDates ? ` (${escapeHtml(d.leaveDates)})` : ""}.</span>
+            <div class="mb-2">
+              <p>${escapeHtml(salutation)}</p>
+              <p class="pl-6">
+                <span class="font-bold human-underline">${escapeHtml(subLbl)}</span>
+                <span class="ml-1 font-bold">${escapeHtml(d.subject)}${d.leaveDates ? ` — ${escapeHtml(d.leaveDates)}` : ""}.</span>
               </p>
-              <div class="whitespace-pre-line pl-5 leading-[1.85] text-stone-800" style="text-indent: 24px;">${escapeHtml(d.body)}</div>
             </div>
+
+            <div class="whitespace-pre-line pl-6 leading-[32px]" style="text-indent: 28px;">${escapeHtml(d.body)}</div>
 
             ${encHtml}
 
-            <div class="pt-6 text-center text-[14px]">${escapeHtml(thanks)}</div>
+            <div class="mt-6 text-center font-bold">${escapeHtml(thanks)}</div>
 
-            <div class="pt-4 flex justify-between items-end text-[13.5px]">
-              <div>${stampBadgeHtml()}<div class="text-xs text-stone-600">${escapeHtml(placeLbl)}: ${escapeHtml(d.city)}<br/>${escapeHtml(dateLbl)}: ${escapeHtml(d.date)}</div></div>
-              <div class="text-right">
-                <div class="mb-2">${escapeHtml(yours)}</div>
+            <div class="mt-4 flex justify-between items-end">
+              <div>${stampBadgeHtml()}</div>
+              <div class="text-right pr-2">
+                <div>${escapeHtml(yours)}</div>
                 ${signatureImgHtml()}
-                <div class="font-bold">${escapeHtml(d.fromName)}</div>
+                <div class="font-bold text-[18px]" style="transform: rotate(-1.5deg);">${escapeHtml(d.fromName)}</div>
               </div>
             </div>
           </div>
@@ -2149,13 +2200,13 @@
             </div>
             <div class="pt-1">
               <p class="font-semibold mb-2">${escapeHtml(salutation)}</p>
-              <p class="pl-6 font-bold"><span>${escapeHtml(subLbl)}</span> ${escapeHtml(d.subject)}${d.leaveDates ? ` (${escapeHtml(d.leaveDates)})` : ""}.</p>
+              <p class="pl-6 font-bold"><span>${escapeHtml(subLbl)}</span> ${escapeHtml(d.subject)}${d.leaveDates ? ` — ${escapeHtml(d.leaveDates)}` : ""}.</p>
             </div>
             <div class="whitespace-pre-line pl-6 text-slate-800">${escapeHtml(d.body)}</div>
             ${encHtml}
             <div class="pt-8 text-center font-medium text-slate-800">${escapeHtml(thanks)}</div>
             <div class="pt-4 flex justify-between items-end">
-              <div>${stampBadgeHtml()}<div class="text-xs text-slate-600">${escapeHtml(placeLbl)}: ${escapeHtml(d.city)}<br/>${escapeHtml(dateLbl)}: ${escapeHtml(d.date)}</div></div>
+              <div>${stampBadgeHtml()}</div>
               <div class="text-right">
                 <div class="mb-2">${escapeHtml(yours)}</div>
                 ${signatureImgHtml()}
@@ -2602,7 +2653,7 @@
       const alignCls = state.textAlign === "center" ? "text-center" : "";
       sheet.className = `a4-sheet tpl-${state.template} font-size-${state.fontSize} doc-font-${state.fontFamily} doc-leading-${state.lineSpacing} ${borderCls} ${alignCls} rounded-xl p-8 sm:p-11`;
       sheet.style.transform = `scale(${state.zoom})`;
-      sheet.style.backgroundColor = state.paperBg || "#ffffff";
+      sheet.style.backgroundColor = state.template === "human-pro" ? "#fffef9" : (state.paperBg || "#ffffff");
 
       let content = "";
       if (state.docType === "leave") content = renderLeaveSheet();
@@ -2724,28 +2775,39 @@
       m.classList.add("flex");
     }
 
-    function openProModal() {
-      const meta = getTplMeta(state.template);
-      const isHuman = meta.tier === "human";
+    function setProModalTier(isHuman) {
       const amt = isHuman ? APP_CONFIG.humanProPrice : APP_CONFIG.proPrice;
       document.getElementById("modalUpiId").textContent = APP_CONFIG.upiId;
       document.getElementById("proModalSubText").textContent = isHuman
-        ? `Human Written Signature Layout • ₹${amt} UPI (Unlocks ALL 17 Layouts)`
-        : `One-time ₹${amt} UPI • 15 Pro Layouts • Watermark-Free PDFs`;
+        ? `Human Written Layout + All 17 Styles • ₹${amt} one-time UPI`
+        : `15 Pro Layouts + Watermark-Free PDFs • ₹${amt} one-time UPI`;
       document.getElementById("upiPayBtnLabel").textContent = `Pay ₹${amt} via UPI App`;
       document.getElementById("proModalNote").textContent = `Complete ₹${amt} payment via GPay, PhonePe, or Paytm and send your screenshot on WhatsApp to receive your instant Unlock Key.`;
       document.getElementById("upiDeepLink").href = `upi://pay?pa=${encodeURIComponent(APP_CONFIG.upiId)}&pn=${encodeURIComponent(APP_CONFIG.brand)}&am=${amt}&cu=INR&tn=${encodeURIComponent(isHuman ? "DocuTamil Human Pro" : "DocuTamil Pro")}`;
       const waMsg = encodeURIComponent(`Hi, I completed the ₹${amt} UPI payment for ${APP_CONFIG.brand} ${isHuman ? "Human Written Pro" : "Pro"}. Please send my Unlock Key.`);
       document.getElementById("waConfirmLink").href = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${waMsg}`;
+      document.getElementById("selectPlan19Btn").className = !isHuman
+        ? "ios-btn p-2.5 rounded-xl border-2 border-slate-900 bg-slate-50 text-left"
+        : "ios-btn p-2.5 rounded-xl border border-slate-200 bg-white text-left opacity-75";
+      document.getElementById("selectPlan29Btn").className = isHuman
+        ? "ios-btn p-2.5 rounded-xl border-2 border-rose-600 bg-amber-50 text-left"
+        : "ios-btn p-2.5 rounded-xl border border-amber-300 bg-amber-50/50 text-left opacity-80";
+    }
+
+    function openProModal() {
+      const meta = getTplMeta(state.template);
+      setProModalTier(meta.tier === "human");
       const m = document.getElementById("proModal");
       m.classList.remove("hidden");
       m.classList.add("flex");
+      document.body.style.overflow = "hidden";
     }
 
     function closeModal(id) {
       const m = document.getElementById(id);
       m.classList.add("hidden");
       m.classList.remove("flex");
+      document.body.style.overflow = "";
     }
 
     function renderDraftsModal() {
@@ -3280,12 +3342,71 @@
       });
 
       // Export, WhatsApp, 1-Tap Email & Copy
+      async function downloadRealPdf() {
+        const btn = document.getElementById("exportPdfBtn");
+        const lbl = document.getElementById("exportPdfText");
+        const origText = lbl.textContent;
+        btn.disabled = true;
+        lbl.textContent = state.uiLang === "ta" ? "PDF உருவாக்குகிறது..." : "Generating PDF...";
+        showToast(state.uiLang === "ta" ? "PDF தயாராகிறது..." : "Generating your PDF...");
+
+        const sourceEl = document.getElementById("a4Sheet");
+        const fileName = `DocuTamil_${state.docType}_${new Date().toISOString().slice(0, 10)}.pdf`;
+
+        // If html2pdf library is available, render a clean off-screen full-width A4 clone (works even on mobile Editor tab!)
+        if (typeof window.html2pdf === "function" && sourceEl) {
+          const host = document.createElement("div");
+          host.style.position = "fixed";
+          host.style.left = "-9999px";
+          host.style.top = "0";
+          host.style.width = "794px";
+          host.style.background = "#ffffff";
+          host.style.zIndex = "-1";
+
+          const clone = sourceEl.cloneNode(true);
+          clone.style.transform = "none";
+          clone.style.width = "794px";
+          clone.style.maxWidth = "794px";
+          clone.style.boxShadow = "none";
+          clone.style.borderRadius = "0";
+          host.appendChild(clone);
+          document.body.appendChild(host);
+
+          try {
+            await window.html2pdf()
+              .set({
+                margin: [5, 5, 5, 5],
+                filename: fileName,
+                image: { type: "jpeg", quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false, letterRendering: true },
+                jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+              })
+              .from(clone)
+              .save();
+            showToast(state.uiLang === "ta" ? "PDF பதிவிறக்கம் முடிந்தது!" : "PDF downloaded successfully!");
+          } catch (err) {
+            try { window.print(); } catch (e) {}
+            showToast("Opened Print / Save as PDF");
+          } finally {
+            document.body.removeChild(host);
+            btn.disabled = false;
+            lbl.textContent = origText;
+          }
+          return;
+        }
+
+        // Fallback if offline
+        try { window.print(); } catch (e) {}
+        btn.disabled = false;
+        lbl.textContent = origText;
+      }
+
       document.getElementById("exportPdfBtn").addEventListener("click", () => {
         if (isTemplateLocked(state.template)) {
           openProModal();
           return;
         }
-        window.print();
+        downloadRealPdf();
       });
       document.getElementById("shareWaDocBtn").addEventListener("click", () => {
         const txt = encodeURIComponent(getPlainTextSummary());
@@ -3305,6 +3426,8 @@
       });
       document.getElementById("closeProModal").addEventListener("click", () => closeModal("proModal"));
       document.getElementById("copyUpiIdBtn").addEventListener("click", () => copyText(APP_CONFIG.upiId, `Copied ${APP_CONFIG.upiId}`));
+      document.getElementById("selectPlan19Btn").addEventListener("click", () => setProModalTier(false));
+      document.getElementById("selectPlan29Btn").addEventListener("click", () => setProModalTier(true));
       document.getElementById("activateProBtn").addEventListener("click", () => {
         const key = document.getElementById("proKeyInput").value.trim().toUpperCase();
         if (APP_CONFIG.humanUnlockKeys.includes(key)) {
