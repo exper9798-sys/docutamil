@@ -10,7 +10,8 @@
   <title>DocuTamil — Tamil &amp; English Instant PDF Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -2782,7 +2783,7 @@
         ? `Human Written Layout + All 17 Styles • ₹${amt} one-time UPI`
         : `15 Pro Layouts + Watermark-Free PDFs • ₹${amt} one-time UPI`;
       document.getElementById("upiPayBtnLabel").textContent = `Pay ₹${amt} via UPI App`;
-      document.getElementById("proModalNote").textContent = `Complete ₹${amt} payment via GPay, PhonePe, or Paytm and send your screenshot on WhatsApp to receive your instant Unlock Key.`;
+      document.getElementById("proModalNote").textContent = `Pay ₹${amt} to ${APP_CONFIG.upiId} using GPay, PhonePe, or Paytm. Then send the payment screenshot on WhatsApp. Your unlock key will be shared after payment is checked.`;
       document.getElementById("upiDeepLink").href = `upi://pay?pa=${encodeURIComponent(APP_CONFIG.upiId)}&pn=${encodeURIComponent(APP_CONFIG.brand)}&am=${amt}&cu=INR&tn=${encodeURIComponent(isHuman ? "DocuTamil Human Pro" : "DocuTamil Pro")}`;
       const waMsg = encodeURIComponent(`Hi, I completed the ₹${amt} UPI payment for ${APP_CONFIG.brand} ${isHuman ? "Human Written Pro" : "Pro"}. Please send my Unlock Key.`);
       document.getElementById("waConfirmLink").href = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${waMsg}`;
@@ -3353,23 +3354,28 @@
         const sourceEl = document.getElementById("a4Sheet");
         const fileName = `DocuTamil_${state.docType}_${new Date().toISOString().slice(0, 10)}.pdf`;
 
-        // Exact A4 capture: eliminates mobile viewport clipping & scrollY blank-top offset!
-        if (typeof window.html2pdf === "function" && sourceEl) {
+        // Isolated-DOM html2canvas -> jsPDF A4 export (100% identical to Live A4 Preview on mobile & desktop)
+        if (typeof window.html2canvas === "function" && window.jspdf && window.jspdf.jsPDF && sourceEl) {
           const savedScrollY = window.scrollY || window.pageYOffset || 0;
           const savedScrollX = window.scrollX || window.pageXOffset || 0;
 
           const cover = document.createElement("div");
-          cover.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;";
+          cover.id = "pdfExportCover";
+          cover.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.65);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;";
           cover.textContent = state.uiLang === "ta" ? "A4 PDF உருவாக்குகிறது..." : "Preparing A4 PDF...";
 
           const stage = document.createElement("div");
-          stage.style.cssText = "position:absolute;top:0;left:0;width:794px;background:#ffffff;z-index:9998;margin:0;padding:0;overflow:hidden;";
+          stage.id = "pdfExportStage";
+          stage.style.cssText = "position:fixed;top:0;left:0;width:794px;background:#ffffff;z-index:99998;margin:0;padding:0;overflow:visible;";
 
           const clone = sourceEl.cloneNode(true);
+          clone.id = "pdfExportClone";
           clone.style.transform = "none";
           clone.style.width = "794px";
+          clone.style.minWidth = "794px";
           clone.style.maxWidth = "794px";
-          clone.style.minHeight = "1120px";
+          clone.style.minHeight = "1123px";
+          clone.style.height = "auto";
           clone.style.margin = "0";
           clone.style.boxShadow = "none";
           clone.style.borderRadius = "0";
@@ -3377,38 +3383,69 @@
 
           document.body.appendChild(stage);
           document.body.appendChild(cover);
-          window.scrollTo(0, 0);
 
           try {
-            await new Promise((r) => setTimeout(r, 120));
-            await window.html2pdf()
-              .set({
-                margin: 0,
-                filename: fileName,
-                image: { type: "jpeg", quality: 0.98 },
-                html2canvas: {
-                  scale: 2,
-                  useCORS: true,
-                  logging: false,
-                  scrollX: 0,
-                  scrollY: 0,
-                  x: 0,
-                  y: 0,
-                  width: 794,
-                  windowWidth: 794,
-                  backgroundColor: state.template === "human-pro" ? "#fffef9" : (state.paperBg || "#ffffff")
-                },
-                jsPDF: { unit: "px", format: [794, 1123], orientation: "portrait", hotfixes: ["px_scaling"] }
-              })
-              .from(clone)
-              .save();
+            window.scrollTo(0, 0);
+            if (document.fonts && document.fonts.ready) {
+              await document.fonts.ready;
+            }
+            await new Promise((r) => setTimeout(r, 200));
+
+            const captureHeight = Math.max(1123, clone.scrollHeight);
+            const bgCol = state.template === "human-pro" ? "#fffef9" : (state.paperBg || "#ffffff");
+
+            const canvas = await window.html2canvas(clone, {
+              scale: 2,
+              useCORS: true,
+              logging: false,
+              x: 0,
+              y: 0,
+              scrollX: 0,
+              scrollY: 0,
+              width: 794,
+              height: captureHeight,
+              windowWidth: 794,
+              windowHeight: captureHeight,
+              backgroundColor: bgCol,
+              onclone: (clonedDoc) => {
+                clonedDoc.documentElement.style.cssText = "margin:0!important;padding:0!important;width:794px!important;height:auto!important;overflow:visible!important;";
+                clonedDoc.body.style.cssText = `margin:0!important;padding:0!important;width:794px!important;min-height:${captureHeight}px!important;display:block!important;background:${bgCol}!important;overflow:visible!important;`;
+                Array.from(clonedDoc.body.children).forEach((el) => {
+                  if (el.id !== "pdfExportStage") el.style.display = "none";
+                });
+                const st = clonedDoc.getElementById("pdfExportStage");
+                if (st) {
+                  st.style.cssText = `position:static!important;display:block!important;width:794px!important;min-height:${captureHeight}px!important;margin:0!important;padding:0!important;background:${bgCol}!important;overflow:visible!important;`;
+                }
+                const cl = clonedDoc.getElementById("pdfExportClone");
+                if (cl) {
+                  cl.style.transform = "none";
+                  cl.style.width = "794px";
+                  cl.style.minWidth = "794px";
+                  cl.style.maxWidth = "794px";
+                  cl.style.margin = "0";
+                }
+              }
+            });
+
+            const imgData = canvas.toDataURL("image/jpeg", 0.98);
+            const pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+            const pageW = 210;
+            const pageH = 297;
+            const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
+            const drawW = canvas.width * ratio;
+            const drawH = canvas.height * ratio;
+            const offsetX = (pageW - drawW) / 2;
+
+            pdf.addImage(imgData, "JPEG", offsetX, 0, drawW, drawH);
+            pdf.save(fileName);
             showToast(state.uiLang === "ta" ? "PDF பதிவிறக்கம் முடிந்தது!" : "PDF downloaded successfully!");
           } catch (err) {
             try { window.print(); } catch (e) {}
             showToast("Opened Print / Save as PDF");
           } finally {
-            document.body.removeChild(cover);
-            document.body.removeChild(stage);
+            if (cover.parentNode) document.body.removeChild(cover);
+            if (stage.parentNode) document.body.removeChild(stage);
             window.scrollTo(savedScrollX, savedScrollY);
             btn.disabled = false;
             lbl.textContent = origText;
