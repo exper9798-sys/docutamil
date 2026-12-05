@@ -2,10 +2,10 @@
 
 ## Quick Setup Before Uploading
 Open `index.html` and update `APP_CONFIG`:
-- `upiId`: Your real UPI ID
+- `upiId`: `916369739798@waicici`
 - `proPrice`: `19` (₹19 for 15 Pro layouts)
 - `humanProPrice`: `29` (₹29 for the flagship Human Written layout + unlocks all 17 layouts)
-- `whatsappNumber`: Your 12-digit WhatsApp number (`91XXXXXXXXXX`)
+- `whatsappNumber`: `916369739798`
 - `unlockKeys`: Secret keys for ₹19 Pro users
 - `humanUnlockKeys`: Secret keys for ₹29 Human Written Pro users (unlocks everything)
 
