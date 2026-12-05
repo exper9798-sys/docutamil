@@ -3353,33 +3353,52 @@
         const sourceEl = document.getElementById("a4Sheet");
         const fileName = `DocuTamil_${state.docType}_${new Date().toISOString().slice(0, 10)}.pdf`;
 
-        // If html2pdf library is available, render a clean off-screen full-width A4 clone (works even on mobile Editor tab!)
+        // Exact A4 capture: eliminates mobile viewport clipping & scrollY blank-top offset!
         if (typeof window.html2pdf === "function" && sourceEl) {
-          const host = document.createElement("div");
-          host.style.position = "fixed";
-          host.style.left = "-9999px";
-          host.style.top = "0";
-          host.style.width = "794px";
-          host.style.background = "#ffffff";
-          host.style.zIndex = "-1";
+          const savedScrollY = window.scrollY || window.pageYOffset || 0;
+          const savedScrollX = window.scrollX || window.pageXOffset || 0;
+
+          const cover = document.createElement("div");
+          cover.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;";
+          cover.textContent = state.uiLang === "ta" ? "A4 PDF உருவாக்குகிறது..." : "Preparing A4 PDF...";
+
+          const stage = document.createElement("div");
+          stage.style.cssText = "position:absolute;top:0;left:0;width:794px;background:#ffffff;z-index:9998;margin:0;padding:0;overflow:hidden;";
 
           const clone = sourceEl.cloneNode(true);
           clone.style.transform = "none";
           clone.style.width = "794px";
           clone.style.maxWidth = "794px";
+          clone.style.minHeight = "1120px";
+          clone.style.margin = "0";
           clone.style.boxShadow = "none";
           clone.style.borderRadius = "0";
-          host.appendChild(clone);
-          document.body.appendChild(host);
+          stage.appendChild(clone);
+
+          document.body.appendChild(stage);
+          document.body.appendChild(cover);
+          window.scrollTo(0, 0);
 
           try {
+            await new Promise((r) => setTimeout(r, 120));
             await window.html2pdf()
               .set({
-                margin: [5, 5, 5, 5],
+                margin: 0,
                 filename: fileName,
                 image: { type: "jpeg", quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, logging: false, letterRendering: true },
-                jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+                html2canvas: {
+                  scale: 2,
+                  useCORS: true,
+                  logging: false,
+                  scrollX: 0,
+                  scrollY: 0,
+                  x: 0,
+                  y: 0,
+                  width: 794,
+                  windowWidth: 794,
+                  backgroundColor: state.template === "human-pro" ? "#fffef9" : (state.paperBg || "#ffffff")
+                },
+                jsPDF: { unit: "px", format: [794, 1123], orientation: "portrait", hotfixes: ["px_scaling"] }
               })
               .from(clone)
               .save();
@@ -3388,7 +3407,9 @@
             try { window.print(); } catch (e) {}
             showToast("Opened Print / Save as PDF");
           } finally {
-            document.body.removeChild(host);
+            document.body.removeChild(cover);
+            document.body.removeChild(stage);
+            window.scrollTo(savedScrollX, savedScrollY);
             btn.disabled = false;
             lbl.textContent = origText;
           }
